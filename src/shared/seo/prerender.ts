@@ -104,20 +104,47 @@ export function montarPagina404(html: string): string {
     .replace("</head>", '    <meta name="robots" content="noindex" />\n  </head>');
 }
 
-/* Capa do 1º card da home, o elemento do LCP no celular (bootcamps#73). A Home mostra primeiro o grupo "Concluídos" e,
-   sem nenhum concluído, o "Metas de estudo", na ordem da lista. É a mesma regra do `prioritario` do EventCard. */
+/* O 1º card da Home, o que tem a capa prioritária (o elemento do LCP no celular, bootcamps#73). A Home mostra primeiro o
+   grupo "Concluídos" e, sem nenhum concluído, o "Metas de estudo", na ordem da lista. A Home e o prerender usam esta
+   mesma função (R19 do Esp QA do #92, item 3), então a capa do preload é a do card marcado como prioritário. */
+export function primeiroCard<T extends Pick<BootcampEvent, "status">>(eventos: T[]): T | undefined {
+  return eventos.find((e) => e.status === "concluido") ?? eventos.find((e) => e.status === "desejado");
+}
+
 export function capaDoPrimeiroCard(eventos: BootcampEvent[]): string | undefined {
-  const primeiro = eventos.find((e) => e.status === "concluido") ?? eventos.find((e) => e.status === "desejado");
-  return primeiro?.coverImage || undefined;
+  return primeiroCard(eventos)?.coverImage || undefined;
+}
+
+/* Marca do preload da home: um <script> curto no <head>, que só cria o preload quando a home abre sem filtro. Com
+   ?status= ou ?q=, o 1º card é outro (ou não há card), e um preload fixo baixaria uma imagem sem uso (R19 do Esp QA do
+   #92, item 1). Ele roda antes do bundle, então a imagem continua começando antes do JS montar a grade. */
+const MARCA_PRELOAD = "data-lcp-preload";
+const RE_PRELOAD = new RegExp(`\\s*<script ${MARCA_PRELOAD}>[\\s\\S]*?</script>`, "g");
+
+/* Tira o preload da home, se houver. O prerender lê o dist/index.html, que numa 2ª rodada já tem o preload: sem isto,
+   a home ficaria com 2 e as páginas de evento e a 404 ganhariam o da home (R19 do Esp QA do #92, item 2). */
+export function semPreloadDaHome(html: string): string {
+  return html.replace(RE_PRELOAD, "");
+}
+
+/** Quantos preloads da home há no html (o prerender confere: 1 na home e 0 nas outras páginas). */
+export function contarPreloadsDaHome(html: string): number {
+  return (html.match(RE_PRELOAD) ?? []).length;
 }
 
 /* index.html da home com o preload da capa do 1º card. Sem ele, a imagem só é descoberta depois do JS montar a grade
-   (o Lighthouse marca "Request is discoverable in initial document: false"). Só a home recebe: as páginas de evento e a
-   404 são montadas a partir do index.html original. A URL é absoluta, a mesma do <img>, então não baixa duas vezes. */
+   (o Lighthouse marca "Request is discoverable in initial document: false"). A URL é absoluta, a mesma do <img>, então
+   não baixa duas vezes. Idempotente: rodar 2 vezes dá o mesmo html. */
 export function montarPaginaInicial(html: string, eventos: BootcampEvent[]): string {
-  if (!html.includes("</head>")) throw new Error("prerender: </head> não encontrado no index.html");
+  const base = semPreloadDaHome(html);
+  if (!base.includes("</head>")) throw new Error("prerender: </head> não encontrado no index.html");
   const capa = capaDoPrimeiroCard(eventos);
-  if (!capa) return html;
-  const preload = `    <link rel="preload" as="image" href="${escapar(capa)}" fetchpriority="high" />`;
-  return html.replace("</head>", `${preload}\n  </head>`);
+  if (!capa) return base;
+  const url = jsonParaScript(capa);
+  const script =
+    `<script ${MARCA_PRELOAD}>if(!location.search){var l=document.createElement("link");` +
+    `l.rel="preload";l.as="image";l.fetchPriority="high";l.href=${url};document.head.appendChild(l)}</script>`;
+  /* Mesma quebra de linha do arquivo (CRLF no Windows), para semPreloadDaHome devolver o html original. */
+  const quebra = base.includes("\r\n") ? "\r\n" : "\n";
+  return base.replace("</head>", `${script}${quebra}  </head>`);
 }

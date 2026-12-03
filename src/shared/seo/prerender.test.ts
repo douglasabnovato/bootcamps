@@ -2,7 +2,17 @@ import { describe, expect, it } from "vitest";
 import html from "../../../index.html?raw";
 import { events } from "../../entities/event/api/events.data";
 import type { BootcampEvent } from "../../entities/event/model/types";
-import { capaDoPrimeiroCard, jsonLdDoEvento, montarPagina404, montarPaginaDoEvento, montarPaginaInicial, resumir } from "./prerender";
+import {
+  capaDoPrimeiroCard,
+  contarPreloadsDaHome,
+  jsonLdDoEvento,
+  montarPagina404,
+  montarPaginaDoEvento,
+  montarPaginaInicial,
+  primeiroCard,
+  resumir,
+  semPreloadDaHome,
+} from "./prerender";
 
 const porSlug = (slug: string) => events.find((e) => e.slug === slug) as BootcampEvent;
 const nos = (e: BootcampEvent) => jsonLdDoEvento(e)["@graph"] as Record<string, unknown>[];
@@ -65,40 +75,62 @@ describe("montarPagina404", () => {
 
 describe("montarPaginaInicial (#73)", () => {
   const evento = (slug: string, status: BootcampEvent["status"], coverImage: string) =>
-    ({ ...events[0], slug, status, coverImage }) as BootcampEvent;
+    ({ ...events[0], id: slug, slug, status, coverImage }) as BootcampEvent;
 
-  it("a capa é a do 1º concluído, a mesma do card prioritário da Home", () => {
+  it("o 1º card é o 1º concluído; sem concluído, a 1ª meta; com a lista vazia, nenhum", () => {
     const lista = [
       evento("a", "desejado", "https://x/a.webp"),
       evento("b", "concluido", "https://x/b.webp"),
       evento("c", "concluido", "https://x/c.webp"),
     ];
+    expect(primeiroCard(lista)?.slug).toBe("b");
     expect(capaDoPrimeiroCard(lista)).toBe("https://x/b.webp");
-  });
-
-  it("sem concluído, usa a 1ª meta; com a lista vazia, não há capa", () => {
     expect(capaDoPrimeiroCard([evento("a", "desejado", "https://x/a.webp")])).toBe("https://x/a.webp");
     expect(capaDoPrimeiroCard([])).toBeUndefined();
   });
 
-  it("põe 1 preload de imagem com prioridade alta no head, com a URL do card", () => {
+  it("põe 1 script no head que cria o preload da capa, com prioridade alta, só sem filtro na URL", () => {
     const capa = capaDoPrimeiroCard(events) as string;
     expect(capa.startsWith("https://")).toBe(true);
     const saida = montarPaginaInicial(html, events);
-    const preloads = saida.match(/<link rel="preload" as="image"[^>]*>/g) ?? [];
-    expect(preloads).toHaveLength(1);
-    const [preload = ""] = preloads;
-    expect(preload).toContain(`href="${capa}"`);
-    expect(preload).toContain('fetchpriority="high"');
-    expect(saida.indexOf(preload)).toBeLessThan(saida.indexOf("</head>"));
+    expect(contarPreloadsDaHome(saida)).toBe(1);
+    const [script = ""] = saida.match(/<script data-lcp-preload>[\s\S]*?<\/script>/) ?? [];
+    expect(script).toContain(JSON.stringify(capa));
+    expect(script).toContain('l.fetchPriority="high"');
+    expect(script).toContain("if(!location.search)");
+    expect(saida.indexOf(script)).toBeLessThan(saida.indexOf("</head>"));
   });
 
-  it("as páginas de evento e a 404 não recebem o preload da home", () => {
-    expect(montarPaginaDoEvento(html, events[0])).not.toContain('rel="preload" as="image"');
-    expect(montarPagina404(html)).not.toContain('rel="preload" as="image"');
+  it("o script cria o preload no / e não cria com ?status= ou ?q=", () => {
+    const [, corpo = ""] = montarPaginaInicial(html, events).match(/<script data-lcp-preload>([\s\S]*?)<\/script>/) ?? [];
+    const rodar = (search: string) => {
+      const criados: Record<string, string>[] = [];
+      const documento = {
+        createElement: () => ({}) as Record<string, string>,
+        head: { appendChild: (l: Record<string, string>) => criados.push(l) },
+      };
+      new Function("location", "document", corpo)({ search }, documento);
+      return criados;
+    };
+    const [l] = rodar("");
+    expect(l).toMatchObject({ rel: "preload", as: "image", fetchPriority: "high", href: capaDoPrimeiroCard(events) });
+    expect(rodar("?status=desejado")).toHaveLength(0);
+    expect(rodar("?q=zzz")).toHaveLength(0);
   });
 
-  it("sem nenhum evento, devolve o html sem mudança", () => {
+  it("é idempotente: montar 2 vezes dá 1 preload, e tirar o preload devolve o html original", () => {
+    const uma = montarPaginaInicial(html, events);
+    expect(montarPaginaInicial(uma, events)).toBe(uma);
+    expect(semPreloadDaHome(uma)).toBe(html);
+  });
+
+  it("as páginas de evento e a 404 montadas de um index.html já com o preload ficam sem ele", () => {
+    const comPreload = montarPaginaInicial(html, events);
+    expect(contarPreloadsDaHome(montarPaginaDoEvento(semPreloadDaHome(comPreload), events[0]))).toBe(0);
+    expect(contarPreloadsDaHome(montarPagina404(semPreloadDaHome(comPreload)))).toBe(0);
+  });
+
+  it("sem nenhum evento, devolve o html sem preload", () => {
     expect(montarPaginaInicial(html, [])).toBe(html);
   });
 });
