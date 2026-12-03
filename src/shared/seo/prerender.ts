@@ -103,3 +103,21 @@ export function montarPagina404(html: string): string {
     .replace(/<title>[^<]*<\/title>/, "<title>Página não encontrada | learnTECH</title>")
     .replace("</head>", '    <meta name="robots" content="noindex" />\n  </head>');
 }
+
+/* Capa do 1º card da home, o elemento do LCP no celular (bootcamps#73). A Home mostra primeiro o grupo "Concluídos" e,
+   sem nenhum concluído, o "Metas de estudo", na ordem da lista. É a mesma regra do `prioritario` do EventCard. */
+export function capaDoPrimeiroCard(eventos: BootcampEvent[]): string | undefined {
+  const primeiro = eventos.find((e) => e.status === "concluido") ?? eventos.find((e) => e.status === "desejado");
+  return primeiro?.coverImage || undefined;
+}
+
+/* index.html da home com o preload da capa do 1º card. Sem ele, a imagem só é descoberta depois do JS montar a grade
+   (o Lighthouse marca "Request is discoverable in initial document: false"). Só a home recebe: as páginas de evento e a
+   404 são montadas a partir do index.html original. A URL é absoluta, a mesma do <img>, então não baixa duas vezes. */
+export function montarPaginaInicial(html: string, eventos: BootcampEvent[]): string {
+  if (!html.includes("</head>")) throw new Error("prerender: </head> não encontrado no index.html");
+  const capa = capaDoPrimeiroCard(eventos);
+  if (!capa) return html;
+  const preload = `    <link rel="preload" as="image" href="${escapar(capa)}" fetchpriority="high" />`;
+  return html.replace("</head>", `${preload}\n  </head>`);
+}

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import html from "../../../index.html?raw";
 import { events } from "../../entities/event/api/events.data";
 import type { BootcampEvent } from "../../entities/event/model/types";
-import { jsonLdDoEvento, montarPagina404, montarPaginaDoEvento, resumir } from "./prerender";
+import { capaDoPrimeiroCard, jsonLdDoEvento, montarPagina404, montarPaginaDoEvento, montarPaginaInicial, resumir } from "./prerender";
 
 const porSlug = (slug: string) => events.find((e) => e.slug === slug) as BootcampEvent;
 const nos = (e: BootcampEvent) => jsonLdDoEvento(e)["@graph"] as Record<string, unknown>[];
@@ -60,5 +60,45 @@ describe("montarPagina404", () => {
     const pagina = montarPagina404(html);
     expect(pagina).toContain('<meta name="robots" content="noindex" />');
     expect(pagina).not.toContain('rel="canonical"');
+  });
+});
+
+describe("montarPaginaInicial (#73)", () => {
+  const evento = (slug: string, status: BootcampEvent["status"], coverImage: string) =>
+    ({ ...events[0], slug, status, coverImage }) as BootcampEvent;
+
+  it("a capa é a do 1º concluído, a mesma do card prioritário da Home", () => {
+    const lista = [
+      evento("a", "desejado", "https://x/a.webp"),
+      evento("b", "concluido", "https://x/b.webp"),
+      evento("c", "concluido", "https://x/c.webp"),
+    ];
+    expect(capaDoPrimeiroCard(lista)).toBe("https://x/b.webp");
+  });
+
+  it("sem concluído, usa a 1ª meta; com a lista vazia, não há capa", () => {
+    expect(capaDoPrimeiroCard([evento("a", "desejado", "https://x/a.webp")])).toBe("https://x/a.webp");
+    expect(capaDoPrimeiroCard([])).toBeUndefined();
+  });
+
+  it("põe 1 preload de imagem com prioridade alta no head, com a URL do card", () => {
+    const capa = capaDoPrimeiroCard(events) as string;
+    expect(capa.startsWith("https://")).toBe(true);
+    const saida = montarPaginaInicial(html, events);
+    const preloads = saida.match(/<link rel="preload" as="image"[^>]*>/g) ?? [];
+    expect(preloads).toHaveLength(1);
+    const [preload = ""] = preloads;
+    expect(preload).toContain(`href="${capa}"`);
+    expect(preload).toContain('fetchpriority="high"');
+    expect(saida.indexOf(preload)).toBeLessThan(saida.indexOf("</head>"));
+  });
+
+  it("as páginas de evento e a 404 não recebem o preload da home", () => {
+    expect(montarPaginaDoEvento(html, events[0])).not.toContain('rel="preload" as="image"');
+    expect(montarPagina404(html)).not.toContain('rel="preload" as="image"');
+  });
+
+  it("sem nenhum evento, devolve o html sem mudança", () => {
+    expect(montarPaginaInicial(html, [])).toBe(html);
   });
 });
