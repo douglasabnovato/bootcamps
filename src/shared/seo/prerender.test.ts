@@ -4,6 +4,7 @@ import { events } from "../../entities/event/api/events.data";
 import type { BootcampEvent } from "../../entities/event/model/types";
 import {
   capaDoPrimeiroCard,
+  contarCascasDaHome,
   contarPreloadsDaHome,
   jsonLdDoEvento,
   montarPagina404,
@@ -11,7 +12,7 @@ import {
   montarPaginaInicial,
   primeiroCard,
   resumir,
-  semPreloadDaHome,
+  semExtrasDaHome,
 } from "./prerender";
 
 const porSlug = (slug: string) => events.find((e) => e.slug === slug) as BootcampEvent;
@@ -121,16 +122,69 @@ describe("montarPaginaInicial (#73)", () => {
   it("é idempotente: montar 2 vezes dá 1 preload, e tirar o preload devolve o html original", () => {
     const uma = montarPaginaInicial(html, events);
     expect(montarPaginaInicial(uma, events)).toBe(uma);
-    expect(semPreloadDaHome(uma)).toBe(html);
+    expect(semExtrasDaHome(uma)).toBe(html);
   });
 
   it("as páginas de evento e a 404 montadas de um index.html já com o preload ficam sem ele", () => {
     const comPreload = montarPaginaInicial(html, events);
-    expect(contarPreloadsDaHome(montarPaginaDoEvento(semPreloadDaHome(comPreload), events[0]))).toBe(0);
-    expect(contarPreloadsDaHome(montarPagina404(semPreloadDaHome(comPreload)))).toBe(0);
+    expect(contarPreloadsDaHome(montarPaginaDoEvento(semExtrasDaHome(comPreload), events[0]))).toBe(0);
+    expect(contarPreloadsDaHome(montarPagina404(semExtrasDaHome(comPreload)))).toBe(0);
   });
 
   it("sem nenhum evento, devolve o html sem preload", () => {
     expect(montarPaginaInicial(html, [])).toBe(html);
+  });
+});
+
+describe("casca da home (#73)", () => {
+  const casca = '<div class="grade"><img src="https://x/capa.webp" fetchpriority="high"/></div><!--$--><p>ok</p><!--/$-->';
+
+  /* Roda o script da casca num documento falso: devolve o que foi para o #root. */
+  const rodar = (pagina: string, pathname: string, search: string) => {
+    const [, corpo = ""] = pagina.match(/<script data-casca-home>([\s\S]*?)<\/script>/) ?? [];
+    const conteudo = { marca: "conteudo-do-template" };
+    const root: { filhos: unknown[]; replaceChildren: (c: unknown) => void } = { filhos: [], replaceChildren: (c) => root.filhos.push(c) };
+    const documento = {
+      getElementById: (id: string) => (id === "root" ? root : null),
+      currentScript: { previousElementSibling: { content: conteudo } },
+    };
+    new Function("location", "document", corpo)({ pathname, search }, documento);
+    return root.filhos;
+  };
+
+  it("põe a casca num <template> logo depois do #root, com 1 script que a move", () => {
+    const pagina = montarPaginaInicial(html, events, casca);
+    expect(contarCascasDaHome(pagina)).toBe(1);
+    expect(pagina.replace(/\r\n/g, "\n")).toContain(
+      `<div id="root"></div>\n    <template data-casca-home>${casca}</template><script data-casca-home>`,
+    );
+    expect(contarPreloadsDaHome(pagina)).toBe(1);
+  });
+
+  it("o script move a casca para o #root só na home sem filtro", () => {
+    const pagina = montarPaginaInicial(html, events, casca);
+    expect(rodar(pagina, "/", "")).toEqual([{ marca: "conteudo-do-template" }]);
+    expect(rodar(pagina, "/", "?status=desejado")).toEqual([]);
+    expect(rodar(pagina, "/", "?q=zzz")).toEqual([]);
+    expect(rodar(pagina, "/event/42-sp", "")).toEqual([]);
+  });
+
+  it("é idempotente, e tirar os extras devolve o html original", () => {
+    const uma = montarPaginaInicial(html, events, casca);
+    expect(montarPaginaInicial(uma, events, casca)).toBe(uma);
+    expect(contarCascasDaHome(montarPaginaInicial(uma, events, casca))).toBe(1);
+    expect(semExtrasDaHome(uma)).toBe(html);
+  });
+
+  it("as páginas de evento e a 404 montadas de um index.html já com a casca ficam sem ela", () => {
+    const comCasca = montarPaginaInicial(html, events, casca);
+    expect(contarCascasDaHome(montarPaginaDoEvento(semExtrasDaHome(comCasca), events[0]))).toBe(0);
+    expect(contarCascasDaHome(montarPagina404(semExtrasDaHome(comCasca)))).toBe(0);
+  });
+
+  it("sem casca, só o preload; casca que fecha <script> ou <template> falha alto", () => {
+    expect(contarCascasDaHome(montarPaginaInicial(html, events))).toBe(0);
+    expect(() => montarPaginaInicial(html, events, "<div></div><script>x()</script>")).toThrow(/não pode fechar/);
+    expect(() => montarPaginaInicial(html, events, "<template></template>")).toThrow(/não pode fechar/);
   });
 });

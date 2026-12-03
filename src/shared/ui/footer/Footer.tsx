@@ -54,7 +54,10 @@ export const Footer = () => {
 
         {/* Créditos Finais */}
         <div className="mt-16 pt-8 border-t border-zinc-900/50 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-zinc-400 text-xs font-mono">© {currentYear} learnTECH — Douglas A. B. Novato</p>
+          {/* suppressHydrationWarning: a home vem do prerender; na virada do ano, o ano do build difere do ano de quem visita (#73). */}
+          <p className="text-zinc-400 text-xs font-mono" suppressHydrationWarning>
+            © {currentYear} learnTECH — Douglas A. B. Novato
+          </p>
           <div className="text-zinc-400 text-xs uppercase tracking-tighter">
             Feito com <span className="text-brand-primary">React + TypeScript + Vite</span>
           </div>

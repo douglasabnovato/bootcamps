@@ -2,17 +2,24 @@
 import { useState, useEffect } from "react";
 import type { BootcampEvent } from "./types";
 import { eventApi } from "../api/eventApi";
+import { events as eventosLocais } from "../api/events.data";
+import { API_URL } from "../../../shared/api/learntechContent";
 
 /**
  * Hook customizado para gerenciar a lógica de busca de eventos.
  * Centraliza o estado de loading e os dados da BU ByteClass.
+ *
+ * Sem a API configurada, o eventApi.getAll só devolve a cópia local: o hook já começa com ela, sem "carregando".
+ * Assim a 1ª renderização é a grade, igual ao HTML do prerender que o React hidrata na home (bootcamps#73).
  */
 export const useEvents = () => {
-  const [events, setEvents] = useState<BootcampEvent[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const semApi = !API_URL;
+  const [events, setEvents] = useState<BootcampEvent[]>(semApi ? eventosLocais : []);
+  const [isLoading, setIsLoading] = useState<boolean>(!semApi);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (semApi) return;
     const fetchEvents = async () => {
       try {
         setIsLoading(true);
@@ -27,7 +34,7 @@ export const useEvents = () => {
     };
 
     fetchEvents();
-  }, []);
+  }, [semApi]);
 
   // Retornamos os dados e os estados para o componente UI
   return {
