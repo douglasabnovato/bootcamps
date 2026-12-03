@@ -1,9 +1,20 @@
+import { useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 import { m } from "framer-motion";
 import LogoLTECH from "./../../../assets/logo-icon.webp";
 import { Github, Linkedin, Instagram } from "lucide-react";
 
+/* "html" enquanto o React hidrata a casca do prerender, "cliente" depois (e desde o início fora dela). Serve de key do
+   parágrafo do ano: depois da hidratação, ele é montado de novo com o ano de quem visita, e o ano do build não fica
+   preso na virada do ano (R19 do Esp QA no #95, item 3). */
+const nenhumaAssinatura = () => () => {};
+
 export const Footer = () => {
+  const fase = useSyncExternalStore(
+    nenhumaAssinatura,
+    () => "cliente",
+    () => "html",
+  );
   const currentYear = new Date().getFullYear();
 
   return (
@@ -54,8 +65,8 @@ export const Footer = () => {
 
         {/* Créditos Finais */}
         <div className="mt-16 pt-8 border-t border-zinc-900/50 flex flex-col md:flex-row justify-between items-center gap-4">
-          {/* suppressHydrationWarning: a home vem do prerender; na virada do ano, o ano do build difere do ano de quem visita (#73). */}
-          <p className="text-zinc-400 text-xs font-mono" suppressHydrationWarning>
+          {/* suppressHydrationWarning: na hidratação, o ano do build pode diferir do ano de quem visita (#73); a key troca o texto logo depois. */}
+          <p key={fase} className="text-zinc-400 text-xs font-mono" suppressHydrationWarning>
             © {currentYear} learnTECH — Douglas A. B. Novato
           </p>
           <div className="text-zinc-400 text-xs uppercase tracking-tighter">

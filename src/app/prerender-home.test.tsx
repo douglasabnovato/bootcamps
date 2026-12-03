@@ -18,6 +18,15 @@ describe("renderizarHome (#73)", () => {
     expect(casca).toContain("<h1");
   });
 
+  /* O hydrateRoot só aproveita a casca se o navegador renderizar o mesmo HTML. Um texto que muda a cada renderização
+     (Math.random, Date.now, um id gerado) quebra a hidratação (erro #418) e troca a capa. Duas renderizações iguais é a
+     guarda possível sem DOM; o teste de hidratação com jsdom é a issue de follow-up (R19 do Esp QA no #95, item 1). */
+  it("é determinística: 2 renderizações dão o mesmo HTML", async () => {
+    const [uma, outra] = [await renderizarHome(), await renderizarHome()];
+    expect(uma.length).toBeGreaterThan(1000);
+    expect(outra).toBe(uma);
+  });
+
   it("só a capa do primeiroCard sai com prioridade alta", async () => {
     const prioritarias = (await renderizarHome()).match(/<img\b[^>]*fetchpriority="high"[^>]*>/gi) ?? [];
     expect(prioritarias).toHaveLength(1);
