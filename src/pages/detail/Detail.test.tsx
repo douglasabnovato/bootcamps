@@ -41,7 +41,8 @@ function renderizar(evento: BootcampEvent) {
 }
 
 type No = { tag: string; classes: string[]; href: string; filhos: No[] };
-const VAZIOS = ["img", "br", "meta", "link", "input", "source", "hr", "path", "circle", "line", "polyline", "rect"];
+/* Só os elementos vazios do HTML: o React fecha o <path></path> e os outros do SVG (R19 do Esp QA do #97, item 1). */
+const VAZIOS = ["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"];
 
 /** A árvore do HTML renderizado (o renderToStaticMarkup sempre fecha as tags e usa aspas duplas). */
 function arvore(html: string) {
