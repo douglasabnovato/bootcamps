@@ -1,10 +1,66 @@
 @import "tailwindcss";
 
+/* Fontes reserva com as medidas da Raleway (CLS). A Raleway carrega com font-display: swap: até ela chegar, o texto
+   aparece numa fonte do sistema de outra largura e altura, e a troca empurra o layout (CLS 0,082 a 360 px com a
+   fonte atrasada 1,5 s). Cada face usa uma fonte local com o tamanho e as alturas da Raleway, medidos no navegador
+   (24/11/2026: largura de um texto da home e fontBoundingBoxAscent/Descent), uma por peso para não sintetizar o
+   negrito: Arial de 100 a 599 e Arial Bold de 600 a 900 (Windows, Mac, iOS, Linux). Sem a fonte local, o local()
+   falha e vale a fonte seguinte da lista. O Android (sem Arial) fica de fora de propósito: emulado com a Roboto
+   carregada antes da página, ela sem ajuste dá CLS 0,015, e com o size-adjust medido (103,6%) piora para 0,131,
+   provavelmente porque uma linha a mais quebra até a Raleway chegar (bootcamps#86, revisão R19). */
+@font-face {
+  font-family: "Raleway Fallback";
+  font-weight: 100 599;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 102.8%;
+  ascent-override: 91.4%;
+  descent-override: 22.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Raleway Fallback";
+  font-weight: 600 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Helvetica Bold");
+  size-adjust: 99.2%;
+  ascent-override: 94.7%;
+  descent-override: 23.2%;
+  line-gap-override: 0%;
+}
+
 @theme {
   --color-brand-primary: #00c853;
   --color-brand-secondary: #7000ff;
   --color-text-white: #ffffff;
-  --font-sans: "Raleway Variable", "Raleway", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Raleway Variable", "Raleway", "Raleway Fallback", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Link que abre em nova aba: um ↗ visível depois do texto, para quem enxerga (learntech-content#70, como no tools#73).
+   O leitor de tela ouve o " (abre em nova aba)" do sr-only ou do aria-label, e o ícone não tem texto (content vazio).
+   A cor é a do texto do link (currentColor). */
+a[target="_blank"]::after {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 0.8em;
+  height: 0.8em;
+  margin-inline-start: 0.3em;
+  vertical-align: -0.05em;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 11 11 5M6 5h5v5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 11 11 5M6 5h5v5'/%3E%3C/svg%3E") center / contain no-repeat;
+  /* No alto contraste, o fundo seria trocado pela cor da página e o ícone sumiria. */
+  forced-color-adjust: none;
+}
+
+/* Nos botões quadrados das redes (só o logo, 44 px), o ↗ vai para o canto de cima, sem apertar o logo. */
+a[target="_blank"].seta-no-canto::after {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 12px;
+  height: 12px;
+  margin: 0;
 }
 
 @layer base {
@@ -14,6 +70,6 @@
 
   body {
     @apply bg-zinc-950 text-zinc-100 antialiased;
-    font-family: "Raleway Variable", "Raleway", sans-serif;
+    font-family: "Raleway Variable", "Raleway", "Raleway Fallback", sans-serif;
   }
 }

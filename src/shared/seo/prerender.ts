@@ -103,3 +103,70 @@ export function montarPagina404(html: string): string {
     .replace(/<title>[^<]*<\/title>/, "<title>Página não encontrada | learnTECH</title>")
     .replace("</head>", '    <meta name="robots" content="noindex" />\n  </head>');
 }
+
+/* O 1º card da Home, o que tem a capa prioritária (o elemento do LCP no celular, bootcamps#73). A Home mostra primeiro o
+   grupo "Concluídos" e, sem nenhum concluído, o "Metas de estudo", na ordem da lista. A Home e o prerender usam esta
+   mesma função (R19 do Esp QA do #92, item 3), então a capa do preload é a do card marcado como prioritário. */
+export function primeiroCard<T extends Pick<BootcampEvent, "status">>(eventos: T[]): T | undefined {
+  return eventos.find((e) => e.status === "concluido") ?? eventos.find((e) => e.status === "desejado");
+}
+
+export function capaDoPrimeiroCard(eventos: BootcampEvent[]): string | undefined {
+  return primeiroCard(eventos)?.coverImage || undefined;
+}
+
+/* Marca do preload da home: um <script> curto no <head>, que só cria o preload quando a home abre sem filtro. Com
+   ?status= ou ?q=, o 1º card é outro (ou não há card), e um preload fixo baixaria uma imagem sem uso (R19 do Esp QA do
+   #92, item 1). Ele roda antes do bundle, então a imagem continua começando antes do JS montar a grade. */
+const MARCA_PRELOAD = "data-lcp-preload";
+const RE_PRELOAD = new RegExp(`\\s*<script ${MARCA_PRELOAD}>[\\s\\S]*?</script>`, "g");
+
+/* Casca da home: o HTML da grade (src/app/prerender-home.tsx) num <template>, logo depois do #root, e um script que
+   o põe no #root só na home sem filtro. Com ?status= ou ?q=, a grade certa é outra, então o #root fica vazio e o React
+   monta do zero, como antes. O <template> é inerte: as imagens dele não baixam enquanto ele não vai para o #root. */
+const MARCA_CASCA = "data-casca-home";
+const ROOT_VAZIO = '<div id="root"></div>';
+const RE_CASCA = new RegExp(`\\s*<template ${MARCA_CASCA}>[\\s\\S]*?</template><script ${MARCA_CASCA}>[\\s\\S]*?</script>`, "g");
+
+/* Tira o preload e a casca da home, se houver. O prerender lê o dist/index.html, que numa 2ª rodada já os tem: sem
+   isto, a home ficaria com 2 e as páginas de evento e a 404 ganhariam os da home (R19 do Esp QA do #92, item 2). */
+export function semExtrasDaHome(html: string): string {
+  return html.replace(RE_PRELOAD, "").replace(RE_CASCA, "");
+}
+
+/** Quantos preloads da home há no html (o prerender confere: 1 na home e 0 nas outras páginas). */
+export function contarPreloadsDaHome(html: string): number {
+  return (html.match(RE_PRELOAD) ?? []).length;
+}
+
+/** Quantas cascas da home há no html (o prerender confere: 1 na home, se houver casca, e 0 nas outras páginas). */
+export function contarCascasDaHome(html: string): number {
+  return (html.match(RE_CASCA) ?? []).length;
+}
+
+/* index.html da home com o preload da capa do 1º card e, se vier, a casca com o HTML da grade.
+   - O preload: sem ele, a imagem só é descoberta depois do JS (o Lighthouse marca "Request is discoverable in initial
+     document: false"). A URL é absoluta, a mesma do <img>, então não baixa duas vezes.
+   - A casca: sem ela, a capa só aparece depois do JS montar a grade (o "element render delay", cerca de 370 ms).
+   Idempotente: rodar 2 vezes dá o mesmo html. */
+export function montarPaginaInicial(html: string, eventos: BootcampEvent[], casca = ""): string {
+  let base = semExtrasDaHome(html);
+  if (!base.includes("</head>")) throw new Error("prerender: </head> não encontrado no index.html");
+  /* Mesma quebra de linha do arquivo (CRLF no Windows), para semExtrasDaHome devolver o html original. */
+  const quebra = base.includes("\r\n") ? "\r\n" : "\n";
+  if (casca) {
+    if (!base.includes(ROOT_VAZIO)) throw new Error(`prerender: ${ROOT_VAZIO} não encontrado no index.html`);
+    if (/<\/template>|<\/script>/i.test(casca)) throw new Error("prerender: a casca da home não pode fechar <template> nem <script>");
+    const mover =
+      `<script ${MARCA_CASCA}>if(location.pathname==="/"&&!location.search)` +
+      `document.getElementById("root").replaceChildren(document.currentScript.previousElementSibling.content)</script>`;
+    base = base.replace(ROOT_VAZIO, `${ROOT_VAZIO}${quebra}    <template ${MARCA_CASCA}>${casca}</template>${mover}`);
+  }
+  const capa = capaDoPrimeiroCard(eventos);
+  if (!capa) return base;
+  const url = jsonParaScript(capa);
+  const script =
+    `<script ${MARCA_PRELOAD}>if(!location.search){var l=document.createElement("link");` +
+    `l.rel="preload";l.as="image";l.fetchPriority="high";l.href=${url};document.head.appendChild(l)}</script>`;
+  return base.replace("</head>", `${script}${quebra}  </head>`);
+}

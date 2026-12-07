@@ -9,9 +9,15 @@ import { carregarIdentificacao } from "../shared/api/learntechContent";
 
 carregarIdentificacao();
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
+const raiz = document.getElementById("root")!;
+const arvore = (
   <React.StrictMode>
     <App />
     <SpeedInsights />
-  </React.StrictMode>,
+  </React.StrictMode>
 );
+
+/* Na home sem filtro, o #root já chega com a grade do prerender (bootcamps#73): o React hidrata por cima, sem trocar
+   a capa que já está na tela. Nas outras páginas, ele monta do zero. */
+if (raiz.hasChildNodes()) ReactDOM.hydrateRoot(raiz, arvore);
+else ReactDOM.createRoot(raiz).render(arvore);

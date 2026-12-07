@@ -1,9 +1,20 @@
+import { useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 import { m } from "framer-motion";
 import LogoLTECH from "./../../../assets/logo-icon.webp";
 import { Github, Linkedin, Instagram } from "lucide-react";
 
+/* "html" enquanto o React hidrata a casca do prerender, "cliente" depois (e desde o início fora dela). Serve de key do
+   parágrafo do ano: depois da hidratação, ele é montado de novo com o ano de quem visita, e o ano do build não fica
+   preso na virada do ano (R19 do Esp QA no #95, item 3). */
+const nenhumaAssinatura = () => () => {};
+
 export const Footer = () => {
+  const fase = useSyncExternalStore(
+    nenhumaAssinatura,
+    () => "cliente",
+    () => "html",
+  );
   const currentYear = new Date().getFullYear();
 
   return (
@@ -11,7 +22,7 @@ export const Footer = () => {
       <div className="max-w-5xl mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-10">
           <div className="space-y-4">
-            <Link to="/" aria-label="LearnTECH, voltar ao início" className="group flex items-center gap-3">
+            <Link to="/" aria-label="LearnTECH, voltar ao início" className="group flex min-h-11 items-center gap-3">
               <img
                 src={LogoLTECH}
                 alt=""
@@ -32,7 +43,7 @@ export const Footer = () => {
               href="https://learn-tech-pied.vercel.app/conheca"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block text-sm text-zinc-400 underline underline-offset-4 hover:text-white focus-visible:text-white transition-colors"
+              className="inline-flex min-h-11 items-center text-sm text-zinc-400 underline underline-offset-4 hover:text-white focus-visible:text-white transition-colors"
             >
               Conheça o learnTECH
               <span className="sr-only"> (abre em nova aba)</span>
@@ -54,7 +65,10 @@ export const Footer = () => {
 
         {/* Créditos Finais */}
         <div className="mt-16 pt-8 border-t border-zinc-900/50 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-zinc-400 text-xs font-mono">© {currentYear} learnTECH — Douglas A. B. Novato</p>
+          {/* suppressHydrationWarning: na hidratação, o ano do build pode diferir do ano de quem visita (#73); a key troca o texto logo depois. */}
+          <p key={fase} className="text-zinc-400 text-xs font-mono" suppressHydrationWarning>
+            © {currentYear} learnTECH — Douglas A. B. Novato
+          </p>
           <div className="text-zinc-400 text-xs uppercase tracking-tighter">
             Feito com <span className="text-brand-primary">React + TypeScript + Vite</span>
           </div>
@@ -77,8 +91,8 @@ const SocialLink = ({ href, label, icon }: SocialLinkProps) => (
     href={href}
     target="_blank"
     rel="noopener noreferrer"
-    aria-label={label}
-    className="w-10 h-10 flex items-center justify-center rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:border-brand-primary hover:text-brand-primary transition-colors focus-visible:ring-2 focus-visible:ring-brand-primary outline-none"
+    aria-label={`${label} (abre em nova aba)`}
+    className="seta-no-canto relative w-11 h-11 flex items-center justify-center rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:border-brand-primary hover:text-brand-primary transition-colors focus-visible:ring-2 focus-visible:ring-brand-primary outline-none"
   >
     {icon}
   </m.a>

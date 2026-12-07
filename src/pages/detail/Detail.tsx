@@ -76,7 +76,7 @@ export const Detail = () => {
               onClick={voltar}
               type="button"
               aria-label="Voltar para a listagem de eventos"
-              className="absolute top-5 left-5 px-4 py-2.5 bg-black/50 backdrop-blur-xl rounded-full text-sm text-white border border-white/10 hover:bg-brand-primary hover:text-zinc-950 hover:border-brand-primary transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-4 focus-visible:ring-offset-zinc-950"
+              className="absolute top-5 left-5 min-h-11 px-4 py-2.5 bg-black/50 backdrop-blur-xl rounded-full text-sm text-white border border-white/10 hover:bg-brand-primary hover:text-zinc-950 hover:border-brand-primary transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-4 focus-visible:ring-offset-zinc-950"
             >
               <span className="group-hover:-translate-x-1 inline-block transition-transform">←</span> Voltar
             </button>
@@ -193,7 +193,8 @@ export const Detail = () => {
                         rel="noopener noreferrer"
                         className="inline-block mt-3 text-sm text-brand-primary hover:underline"
                       >
-                        Página da edição ↗
+                        Página da edição
+                        <span className="sr-only"> (abre em nova aba)</span>
                       </a>
                     )}
                   </li>
@@ -274,9 +275,10 @@ export const Detail = () => {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-5 py-2.5 rounded-full border border-zinc-700 text-zinc-300 text-sm font-medium hover:bg-zinc-800 transition-colors"
+                      className="min-h-11 px-5 py-3 rounded-full border border-zinc-700 text-zinc-300 text-sm font-medium hover:bg-zinc-800 transition-colors"
                     >
                       {link.label}
+                      <span className="sr-only"> (abre em nova aba)</span>
                     </a>
                   ))}
                 </div>
@@ -334,6 +336,7 @@ export const Detail = () => {
                     className="text-zinc-400 underline underline-offset-4 hover:text-zinc-200"
                   >
                     {fonte.label}
+                    <span className="sr-only"> (abre em nova aba)</span>
                   </a>
                 </li>
               ))}
