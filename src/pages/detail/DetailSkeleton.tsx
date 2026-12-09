@@ -1,11 +1,13 @@
 import { Skeleton } from "../../shared/ui/skeleton/Skeleton";
 
 /* Esqueleto da página do evento, enquanto o evento (e o content dele, sob demanda) não chega.
-   Para o leitor de tela (item 43 da fila, R19 da Esp UX/UI do item 41): o bloco fica com aria-busy, os retângulos ficam
-   escondidos (aria-hidden, porque não têm o que ler) e uma região de status diz "Carregando o evento". */
+   Para o leitor de tela (item 43 da fila, R19 da Esp UX/UI do item 41): os retângulos ficam escondidos (aria-hidden,
+   porque não têm o que ler) e uma região de status diz "Carregando o evento". Sem aria-busy em volta do status: a ARIA
+   deixa o leitor segurar as mudanças de uma região ocupada, e este bloco sai da página sem nunca deixar de estar
+   ocupado (nota 1 da R19 da Esp UX/UI do #103). */
 export const DetailSkeleton = () => {
   return (
-    <div className="min-h-screen bg-zinc-950 font-sans pb-32" aria-busy="true">
+    <div className="min-h-screen bg-zinc-950 font-sans pb-32">
       <p role="status" className="sr-only">
         Carregando o evento…
       </p>
