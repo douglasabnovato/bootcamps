@@ -25,12 +25,15 @@ describe("preCarregarConteudoLocal", () => {
     expect(carregar).not.toHaveBeenCalled();
   });
 
-  it("uma falha do pedaço não vira erro sem tratamento", async () => {
-    const carregar = vi.fn(async () => {
-      throw new Error("rede");
-    });
+  it("uma falha do pedaço não vira erro sem tratamento: a promessa da pré-carga tem um .catch", async () => {
+    /* O not.toThrow só vê o erro síncrono (o P5 da R19 do #101 sobrevivia). Aqui a promessa devolvida pelo carregador
+       é observada: sem o .catch, a rejeição fica sem quem a trate, e o teste falha. */
+    const falha = Promise.reject(new Error("rede"));
+    const tratada = vi.spyOn(falha, "catch");
+    const carregar = vi.fn(() => falha);
     expect(() => preCarregarConteudoLocal("gdg-jf", "", carregar)).not.toThrow();
-    await Promise.resolve();
+    expect(tratada).toHaveBeenCalledTimes(1);
+    await falha.catch(() => {});
   });
 });
 
