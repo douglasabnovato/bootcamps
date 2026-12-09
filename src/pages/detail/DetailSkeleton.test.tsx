@@ -1,38 +1,84 @@
 /* DetailSkeleton.test.tsx — o esqueleto do evento avisa o leitor de tela (item 43 da fila).
  *
- * Renderiza no servidor (react-dom/server, sem jsdom), como o Detail.test.tsx. Confere a região de status com texto,
- * que ela fica FORA da parte escondida (aria-hidden), senão o leitor não a lê, e que nenhum ancestral dela está com
- * aria-busy="true", senão o leitor pode segurar o anúncio (nota 1 da R19 da Esp UX/UI do #103).
+ * Sem jsdom (learn-tech#128 espera o ok do autor). A renderização no servidor (react-dom/server) dá o primeiro quadro, e
+ * nele o status tem de estar VAZIO, fora de qualquer ancestral escondido ou ocupado, e visível para o leitor (sr-only,
+ * nunca hidden ou display:none). O texto que entra depois é o agendarAviso, testado com timers falsos; a ligação dele no
+ * componente (useEffect) é conferida no fonte. R19 da Esp QA e da Esp UX/UI do #103 e ordem do Líder.
  */
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { DetailSkeleton } from "./DetailSkeleton";
+import { AVISO_DE_CARREGAMENTO, ATRASO_DO_AVISO_MS, agendarAviso } from "./avisoDeCarregamento";
+import fonte from "./DetailSkeleton.tsx?raw";
 
 const html = renderToStaticMarkup(<DetailSkeleton />);
 
-describe("DetailSkeleton", () => {
-  it("nenhum ancestral do status está com aria-busy", () => {
-    /* Os ancestrais são as tags abertas antes do status e ainda não fechadas. */
-    const antes = html.slice(0, html.indexOf('role="status"'));
-    const abertas: string[] = [];
-    for (const [tag, fecha] of Array.from(antes.matchAll(/<(\/?)[a-z]+[^>]*>/g), (m) => [m[0], m[1]] as const))
-      if (fecha) abertas.pop();
-      else if (!tag.endsWith("/>")) abertas.push(tag);
-    expect(abertas.length).toBeGreaterThan(0);
-    expect(abertas.filter((t) => t.includes('aria-busy="true"'))).toEqual([]);
+/* As tags abertas antes da posição e ainda não fechadas: os ancestrais do que está ali. */
+function ancestrais(pos: number): string[] {
+  const abertas: string[] = [];
+  for (const [tag, fecha] of Array.from(html.slice(0, pos).matchAll(/<(\/?)[a-z]+[^>]*>/g), (m) => [m[0], m[1]] as const))
+    if (fecha) abertas.pop();
+    else if (!tag.endsWith("/>")) abertas.push(tag);
+  return abertas;
+}
+
+const statusTags = html.match(/<[^>]+role="status"[^>]*>[^<]*<\/[a-z]+>/g) ?? [];
+const posStatus = html.indexOf('role="status"');
+
+describe("DetailSkeleton, no primeiro quadro", () => {
+  it("tem 1 região de status, e ela nasce vazia", () => {
+    expect(statusTags).toHaveLength(1);
+    expect(statusTags[0]).toMatch(/^<[^>]+><\/[a-z]+>$/);
   });
 
-  it("tem 1 região de status com o texto do carregamento", () => {
-    const status = html.match(/<[^>]+role="status"[^>]*>([^<]*)</g) ?? [];
-    expect(status).toHaveLength(1);
-    expect(status[0]).toMatch(/Carregando o evento/);
+  it("o status é visível para o leitor: sr-only, sem hidden nem display:none", () => {
+    const abre = statusTags[0]?.match(/^<[^>]+>/)?.[0] ?? "";
+    expect(abre).toMatch(/class="[^"]*\bsr-only\b/);
+    expect(abre).not.toMatch(/\shidden\b|class="[^"]*\bhidden\b|display:\s*none|aria-hidden="true"/);
   });
 
-  it("os retângulos ficam escondidos, e o status fica fora da parte escondida", () => {
-    const inicio = html.indexOf('aria-hidden="true"');
-    expect(inicio).toBeGreaterThan(-1);
-    expect(html.indexOf('role="status"')).toBeLessThan(inicio);
-    expect(html.match(/aria-hidden="true"/g)).toHaveLength(1);
+  it("nenhum ancestral do status está escondido ou ocupado", () => {
+    const anc = ancestrais(posStatus);
+    expect(anc.length).toBeGreaterThan(0);
+    expect(anc.filter((t) => /aria-hidden="true"|aria-busy="true"|\shidden\b|display:\s*none/.test(t))).toEqual([]);
+  });
+
+  it("os retângulos ficam escondidos do leitor", () => {
+    const skeletons = Array.from(html.matchAll(/animate-pulse/g), (m) => m.index ?? 0);
+    expect(skeletons.length).toBeGreaterThanOrEqual(11);
+    for (const pos of skeletons) expect(ancestrais(pos).some((t) => t.includes('aria-hidden="true"'))).toBe(true);
+  });
+});
+
+describe("agendarAviso", () => {
+  it("põe o texto depois do atraso, e não antes", () => {
+    vi.useFakeTimers();
+    const definir = vi.fn();
+    agendarAviso(definir);
+    vi.advanceTimersByTime(ATRASO_DO_AVISO_MS - 1);
+    expect(definir).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1);
+    expect(definir).toHaveBeenCalledWith(AVISO_DE_CARREGAMENTO);
+    vi.useRealTimers();
+  });
+
+  it("a limpeza cancela o aviso, para o esqueleto que sai antes do atraso", () => {
+    vi.useFakeTimers();
+    const definir = vi.fn();
+    const limpar = agendarAviso(definir);
+    limpar();
+    vi.advanceTimersByTime(ATRASO_DO_AVISO_MS * 2);
+    expect(definir).not.toHaveBeenCalled();
+    vi.useRealTimers();
+  });
+
+  it("o texto é o do carregamento do evento", () => {
+    expect(AVISO_DE_CARREGAMENTO).toMatch(/Carregando o evento/);
+  });
+
+  it("o componente liga o agendarAviso no useEffect, com a limpeza, e mostra o aviso no status", () => {
+    expect(fonte).toMatch(/useEffect\(\(\) => agendarAviso\(setAviso\), \[\]\)/);
+    expect(fonte).toMatch(/role="status"[^>]*>\s*\{aviso\}\s*</);
   });
 });
 
