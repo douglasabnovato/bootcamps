@@ -4,213 +4,211 @@
 import type { BootcampEvent } from "../../model/types";
 
 const conteudo: BootcampEvent["content"] = {
-  longDescription:
-    "O CodeXperience Zona da Mata é um evento sem fins lucrativos criado para ser ponto de encontro de profissionais e estudantes de tecnologia da região. A primeira edição aconteceu em 21 e 22 de outubro de 2023, na UniAcademia, com 14 palestras e 4 workshops sobre back-end, front-end com React, inteligência artificial, segurança da informação, carreira, agilidade, startups e representatividade feminina na tecnologia. Os registros fotográficos da primeira edição mostram o auditório lotado desde a abertura, workshops práticos no laboratório de informática, perguntas da plateia ao microfone, o coffee break no hall e rodas de conversa em formato open space no fim da tarde, encerrada com a foto oficial de participantes, palestrantes e equipe. Em 9 de novembro de 2024, a segunda edição voltou à UniAcademia com três trilhas temáticas, ignite talks e open spaces; nessa edição Douglas integrou a organização, conduziu em dupla a abertura oficial e desenvolveu a landing page do evento em React, Vite, TypeScript e Tailwind. A edição de 2025, em 29 de novembro, manteve o formato gratuito com palestras simultâneas, workshops, ignite talks e roda de conversa, viabilizada por quatro cotas de apoio.",
-  paragraphs: [
+  "longDescription": "O CodeXperience Zona da Mata é um evento sem fins lucrativos criado para ser ponto de encontro de profissionais e estudantes de tecnologia da região. A primeira edição aconteceu em 21 e 22 de outubro de 2023, na UniAcademia, com 14 palestras e 4 workshops sobre back-end, front-end com React, inteligência artificial, segurança da informação, carreira, agilidade, startups e representatividade feminina na tecnologia. Os registros fotográficos da primeira edição mostram o auditório lotado desde a abertura, workshops práticos no laboratório de informática, perguntas da plateia ao microfone, o coffee break no hall e rodas de conversa em formato open space no fim da tarde, encerrada com a foto oficial de participantes, palestrantes e equipe. Em 9 de novembro de 2024, a segunda edição voltou à UniAcademia com três trilhas temáticas, ignite talks e open spaces; nessa edição Douglas integrou a organização, conduziu em dupla a abertura oficial e desenvolveu a landing page do evento em React, Vite, TypeScript e Tailwind. A edição de 2025, em 29 de novembro, manteve o formato gratuito com palestras simultâneas, workshops, ignite talks e roda de conversa, viabilizada por quatro cotas de apoio.",
+  "paragraphs": [
     "O CodeXperience Zona da Mata é um evento comunitário, gratuito e sem fins lucrativos, criado para ser ponto de encontro de profissionais e estudantes de tecnologia de Juiz de Fora e da Zona da Mata mineira. É realizado anualmente desde 2023; as duas primeiras edições aconteceram na UniAcademia, e a de 2025 foi viabilizada por cotas de apoio de empresas.",
     "A primeira edição, em 21 e 22 de outubro de 2023, teve 14 palestras e 4 workshops sobre back-end, front-end com React, inteligência artificial, segurança da informação, carreira, agilidade, startups e representatividade feminina na tecnologia. Os registros mostram o auditório lotado desde a abertura, workshops práticos no laboratório de informática, perguntas da plateia ao microfone, o coffee break no hall e rodas de conversa em formato open space no fim da tarde, encerrada com a foto oficial de participantes, palestrantes e equipe.",
     "Em 9 de novembro de 2024, a segunda edição voltou à UniAcademia com três trilhas temáticas, ignite talks (apresentações curtas e cronometradas) e open spaces, em que os próprios participantes propõem e conduzem as conversas. Nessa edição Douglas integrou a organização, conduziu em dupla a abertura oficial e desenvolveu a landing page do evento em React, Vite, TypeScript e Tailwind. A edição de 2025, em 29 de novembro, manteve o formato gratuito com palestras simultâneas, workshops, ignite talks e roda de conversa, viabilizada por quatro cotas de apoio.",
     "O público é amplo: estudantes que querem conhecer a área, profissionais em busca de atualização e pessoas em transição de carreira. As inscrições são feitas pelo Sympla e a divulgação acontece pelo Instagram do evento; por ser gratuito e com vagas limitadas pelo espaço, costuma ser necessário garantir o ingresso com antecedência.",
-    "Eventos de comunidade como o CodeXperience aproximam quem está começando de quem já trabalha na área, mostram o que as empresas da região fazem e abrem espaço para os primeiros passos como palestrante, voluntário ou organizador. Para quem mora fora dos grandes centros, são uma das formas mais acessíveis de construir rede de contatos e se manter atualizado.",
+    "Eventos de comunidade como o CodeXperience aproximam quem está começando de quem já trabalha na área, mostram o que as empresas da região fazem e abrem espaço para os primeiros passos como palestrante, voluntário ou organizador. Para quem mora fora dos grandes centros, são uma das formas mais acessíveis de construir rede de contatos e se manter atualizado."
   ],
-  videoUrl: "https://www.youtube.com/embed/WW8qL1QAhOE",
-  gallery: [
+  "videoUrl": "https://www.youtube.com/embed/WW8qL1QAhOE",
+  "gallery": [
     {
-      id: "codexperience-2023-7",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/7.webp",
-      type: "image",
-      alt: "Foto oficial com participantes, palestrantes e equipe reunidos à frente do auditório",
+      "id": "codexperience-2023-7",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/7.webp",
+      "type": "image",
+      "alt": "Foto oficial com participantes, palestrantes e equipe reunidos à frente do auditório"
     },
     {
-      id: "codexperience-2023-8",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/8.webp",
-      type: "image",
-      alt: "Auditório da UniAcademia lotado durante a programação da manhã",
+      "id": "codexperience-2023-8",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/8.webp",
+      "type": "image",
+      "alt": "Auditório da UniAcademia lotado durante a programação da manhã"
     },
     {
-      id: "codexperience-2023-9",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/9.webp",
-      type: "image",
-      alt: "Plateia atenta nas primeiras fileiras do auditório",
+      "id": "codexperience-2023-9",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/9.webp",
+      "type": "image",
+      "alt": "Plateia atenta nas primeiras fileiras do auditório"
     },
     {
-      id: "codexperience-2023-10",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/10.webp",
-      type: "image",
-      alt: "Palestrante no palco diante do auditório cheio",
+      "id": "codexperience-2023-10",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/10.webp",
+      "type": "image",
+      "alt": "Palestrante no palco diante do auditório cheio"
     },
     {
-      id: "codexperience-2023-11",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/11.webp",
-      type: "image",
-      alt: "Participante faz uma pergunta ao palestrante no meio da plateia",
+      "id": "codexperience-2023-11",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/11.webp",
+      "type": "image",
+      "alt": "Participante faz uma pergunta ao palestrante no meio da plateia"
     },
     {
-      id: "codexperience-2023-12",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/12.webp",
-      type: "image",
-      alt: "Coffee break com o hall tomado por participantes",
+      "id": "codexperience-2023-12",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/12.webp",
+      "type": "image",
+      "alt": "Coffee break com o hall tomado por participantes"
     },
     {
-      id: "codexperience-2023-13",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/13.webp",
-      type: "image",
-      alt: "Equipe organizadora no palco com a identidade do CodeXperience no telão",
+      "id": "codexperience-2023-13",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/13.webp",
+      "type": "image",
+      "alt": "Equipe organizadora no palco com a identidade do CodeXperience no telão"
     },
     {
-      id: "codexperience-2023-14",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/14.webp",
-      type: "image",
-      alt: "Workshop prático no laboratório de informática",
+      "id": "codexperience-2023-14",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/14.webp",
+      "type": "image",
+      "alt": "Workshop prático no laboratório de informática"
     },
     {
-      id: "codexperience-2023-15",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/15.webp",
-      type: "image",
-      alt: "Participantes reunidos e sorridentes no hall do evento",
+      "id": "codexperience-2023-15",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/15.webp",
+      "type": "image",
+      "alt": "Participantes reunidos e sorridentes no hall do evento"
     },
     {
-      id: "codexperience-2023-16",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/16.webp",
-      type: "image",
-      alt: "Roda de conversa em formato open space no hall",
+      "id": "codexperience-2023-16",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/16.webp",
+      "type": "image",
+      "alt": "Roda de conversa em formato open space no hall"
     },
     {
-      id: "codexperience-2023-1",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/1.webp",
-      type: "image",
-      alt: "Abertura da primeira edição no auditório da UniAcademia",
+      "id": "codexperience-2023-1",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/1.webp",
+      "type": "image",
+      "alt": "Abertura da primeira edição no auditório da UniAcademia"
     },
     {
-      id: "codexperience-2023-2",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/2.webp",
-      type: "image",
-      alt: "Auditório lotado durante uma palestra",
+      "id": "codexperience-2023-2",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/2.webp",
+      "type": "image",
+      "alt": "Auditório lotado durante uma palestra"
     },
     {
-      id: "codexperience-2023-3",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/3.webp",
-      type: "image",
-      alt: "Sessão técnica com código projetado no telão",
+      "id": "codexperience-2023-3",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/3.webp",
+      "type": "image",
+      "alt": "Sessão técnica com código projetado no telão"
     },
     {
-      id: "codexperience-2023-4",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/4.webp",
-      type: "image",
-      alt: "Plateia acompanhando a programação",
+      "id": "codexperience-2023-4",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/4.webp",
+      "type": "image",
+      "alt": "Plateia acompanhando a programação"
     },
     {
-      id: "codexperience-2023-5",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/5.webp",
-      type: "image",
-      alt: "Participante faz pergunta ao microfone",
+      "id": "codexperience-2023-5",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/5.webp",
+      "type": "image",
+      "alt": "Participante faz pergunta ao microfone"
     },
     {
-      id: "codexperience-2023-6",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/6.webp",
-      type: "image",
-      alt: "Roda de conversa entre palestrantes e público",
-    },
+      "id": "codexperience-2023-6",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/6.webp",
+      "type": "image",
+      "alt": "Roda de conversa entre palestrantes e público"
+    }
   ],
-  curriculum: [
+  "curriculum": [
     "Palestras técnicas: back-end, front-end, IA, dados, DevOps e segurança",
     "Workshops práticos",
     "Ignite talks, open spaces e roda de conversa",
-    "Networking da comunidade tech da Zona da Mata",
+    "Networking da comunidade tech da Zona da Mata"
   ],
-  officialLink: "https://www.sympla.com.br/evento/codexperience-zona-da-mata-2025/3113294",
-  editions: [
+  "officialLink": "https://www.sympla.com.br/evento/codexperience-zona-da-mata-2025/3113294",
+  "editions": [
     {
-      year: "2023",
-      image: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/1.webp",
-      highlight: "Primeira edição, 21 e 22 de outubro, na UniAcademia: 14 palestras e 4 workshops. Participação com certificado.",
-      status: "realizado",
+      "year": "2023",
+      "image": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2023/1.webp",
+      "highlight": "Primeira edição, 21 e 22 de outubro, na UniAcademia: 14 palestras e 4 workshops. Participação com certificado.",
+      "status": "realizado"
     },
     {
-      year: "2024",
-      image: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/instituicoes/codexperience.webp",
-      highlight:
-        "Segunda edição, 9 de novembro: três trilhas, ignite talks e open spaces. Organização, abertura em dupla e landing page em React.",
-      status: "realizado",
+      "year": "2024",
+      "image": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/instituicoes/codexperience.webp",
+      "highlight": "Segunda edição, 9 de novembro: três trilhas, ignite talks e open spaces. Organização, abertura em dupla e landing page em React.",
+      "status": "realizado"
     },
     {
-      year: "2025",
-      image: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2025.webp",
-      highlight: "Terceira edição, 29 de novembro: palestras simultâneas, workshops e roda de conversa, com quatro cotas de apoio.",
-      status: "realizado",
-    },
+      "year": "2025",
+      "image": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/codexperience-2025.webp",
+      "highlight": "Terceira edição, 29 de novembro: palestras simultâneas, workshops e roda de conversa, com quatro cotas de apoio.",
+      "status": "realizado"
+    }
   ],
-  links: [
+  "links": [
     {
-      label: "Ingressos",
-      url: "https://www.sympla.com.br/evento/codexperience-zona-da-mata-2025/3113294",
+      "label": "Ingressos",
+      "url": "https://www.sympla.com.br/evento/codexperience-zona-da-mata-2025/3113294"
     },
     {
-      label: "Instagram",
-      url: "https://www.instagram.com/codexperiencezonadamata/",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/codexperiencezonadamata/"
     },
     {
-      label: "Matéria",
-      url: "https://zinenegocios.com.br/code-xperience-zona-da-mata/",
+      "label": "Matéria",
+      "url": "https://zinenegocios.com.br/code-xperience-zona-da-mata/"
     },
     {
-      label: "Edição 2023",
-      url: "https://www.sympla.com.br/evento/codexperience-zona-da-mata-2023/2056505",
+      "label": "Edição 2023",
+      "url": "https://www.sympla.com.br/evento/codexperience-zona-da-mata-2023/2056505"
     },
     {
-      label: "Edição 2024",
-      url: "https://www.sympla.com.br/evento/codexperience-zona-da-mata-2024/2600648",
+      "label": "Edição 2024",
+      "url": "https://www.sympla.com.br/evento/codexperience-zona-da-mata-2024/2600648"
     },
     {
-      label: "Matéria 2024",
-      url: "https://jornalpanoramaminas.com.br/codexperience-zona-da-mata-2024/",
+      "label": "Matéria 2024",
+      "url": "https://jornalpanoramaminas.com.br/codexperience-zona-da-mata-2024/"
     },
     {
-      label: "Site oficial",
-      url: "https://web.archive.org/web/20260113173355/https://codexperience.com.br/",
+      "label": "Site oficial",
+      "url": "https://web.archive.org/web/20260113173355/https://codexperience.com.br/"
     },
     {
-      label: "Artigo no LearnTECH",
-      url: "https://learn-tech-pied.vercel.app/blog/eventos-de-comunidade-tech",
+      "label": "Artigo no LearnTECH",
+      "url": "https://learn-tech-pied.vercel.app/blog/eventos-de-comunidade-tech"
     },
     {
-      label: "Artigo: como organizar um evento de comunidade",
-      url: "https://learn-tech-pied.vercel.app/blog/como-organizar-evento-de-comunidade-tech",
-    },
+      "label": "Artigo: como organizar um evento de comunidade",
+      "url": "https://learn-tech-pied.vercel.app/blog/como-organizar-evento-de-comunidade-tech"
+    }
   ],
-  sources: [
+  "sources": [
     {
-      label: "Sympla: CodeXperience Zona da Mata 2024 (9/11/2024, UniAcademia)",
-      url: "https://www.sympla.com.br/evento/codexperience-zona-da-mata-2024/2600648",
+      "label": "Sympla: CodeXperience Zona da Mata 2024 (9/11/2024, UniAcademia)",
+      "url": "https://www.sympla.com.br/evento/codexperience-zona-da-mata-2024/2600648"
     },
     {
-      label: "Repórter Kadu Fontana: Felipe Rodrigues representa SJN no maior evento de profissionais T.I. da Zona da Mata (11/08/2023)",
-      url: "https://reporterkadufontana.jor.br/2023/08/11/felipe-rodrigues-representa-sjn-no-maior-evento-de-profissionais-t-i-da-zona-da-mata/",
-    },
+      "label": "Repórter Kadu Fontana: Felipe Rodrigues representa SJN no maior evento de profissionais T.I. da Zona da Mata (11/08/2023)",
+      "url": "https://reporterkadufontana.jor.br/2023/08/11/felipe-rodrigues-representa-sjn-no-maior-evento-de-profissionais-t-i-da-zona-da-mata/"
+    }
   ],
-  relacionados: [
+  "relacionados": [
     {
-      tipo: "blog",
-      id: "como-organizar-evento-de-comunidade-tech",
-      projeto: "learn-tech",
-      titulo: "Como organizar um evento de comunidade tech, do propósito ao pós-evento",
-      url: "https://learn-tech-pied.vercel.app/blog/como-organizar-evento-de-comunidade-tech",
+      "tipo": "blog",
+      "id": "como-organizar-evento-de-comunidade-tech",
+      "projeto": "learn-tech",
+      "titulo": "Como organizar um evento de comunidade tech, do propósito ao pós-evento",
+      "url": "https://learn-tech-pied.vercel.app/blog/como-organizar-evento-de-comunidade-tech"
     },
     {
-      tipo: "blog",
-      id: "eventos-de-comunidade-tech",
-      projeto: "learn-tech",
-      titulo: "O que um evento de comunidade tech ensina que nenhum curso ensina",
-      url: "https://learn-tech-pied.vercel.app/blog/eventos-de-comunidade-tech",
+      "tipo": "blog",
+      "id": "eventos-de-comunidade-tech",
+      "projeto": "learn-tech",
+      "titulo": "O que um evento de comunidade tech ensina que nenhum curso ensina",
+      "url": "https://learn-tech-pied.vercel.app/blog/eventos-de-comunidade-tech"
     },
     {
-      tipo: "eventos",
-      id: "gdg-jf",
-      projeto: "bootcamps",
-      titulo: "Encontros GDG Juiz de Fora",
-      url: "https://bootcamps-dun.vercel.app/event/gdg-jf",
-    },
-  ],
+      "tipo": "eventos",
+      "id": "gdg-jf",
+      "projeto": "bootcamps",
+      "titulo": "Encontros GDG Juiz de Fora",
+      "url": "https://bootcamps-dun.vercel.app/event/gdg-jf"
+    }
+  ]
 };
 
 export default conteudo;

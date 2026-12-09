@@ -78,7 +78,9 @@ function trocarCanonical(html: string, url: string): string {
 /* JSON dentro de <script>: "<" vira < para nenhum texto fechar a tag. */
 const jsonParaScript = (dados: unknown) => JSON.stringify(dados).replace(/</g, "\\u003c");
 
-export function montarPaginaDoEvento(html: string, evento: BootcampEvent): string {
+/* preloads: os pedaços de JavaScript que só esta página usa, como o content do evento (ADR 15): sem o modulepreload, o
+   content só é pedido depois que o pedaço do Detail baixa e monta (a cascata da R19 da Esp UX/UI do item 41). */
+export function montarPaginaDoEvento(html: string, evento: BootcampEvent, preloads: string[] = []): string {
   const url = urlDoEvento(evento.slug);
   const descricao = resumir(evento.description);
   let saida = html.replace(/<title>[^<]*<\/title>/, `<title>${escapar(evento.title)} | learnTECH</title>`);
@@ -91,6 +93,7 @@ export function montarPaginaDoEvento(html: string, evento: BootcampEvent): strin
   const extras = [
     `    <meta property="og:image:alt" content="${escapar(evento.altText)}" />`,
     `    <script type="application/ld+json">${jsonParaScript(jsonLdDoEvento(evento))}</script>`,
+    ...preloads.map((href) => `    <link rel="modulepreload" href="${escapar(href)}" />`),
   ].join("\n");
   return saida.replace("</head>", `${extras}\n  </head>`);
 }

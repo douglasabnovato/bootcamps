@@ -58,6 +58,14 @@ describe("montarPaginaDoEvento", () => {
     expect(pagina.match(/<script type="application\/ld\+json">/g)).toHaveLength(1);
   });
 
+  it("põe no head o modulepreload dos pedaços só desta página, como o content do evento (R19 da Esp UX/UI do item 41)", () => {
+    const evento = porSlug("42-sp");
+    const pagina = montarPaginaDoEvento(html, evento, ["/assets/42-sp-AbCd1234.js"]);
+    const head = pagina.slice(0, pagina.indexOf("</head>"));
+    expect(head).toContain('<link rel="modulepreload" href="/assets/42-sp-AbCd1234.js" />');
+    expect(montarPaginaDoEvento(html, evento)).not.toContain("42-sp-");
+  });
+
   it("escapa aspas e < nos textos", () => {
     const evento = { ...porSlug("42-sp"), title: 'A "B" <c>', description: "x </script> y" };
     const pagina = montarPaginaDoEvento(html, evento);

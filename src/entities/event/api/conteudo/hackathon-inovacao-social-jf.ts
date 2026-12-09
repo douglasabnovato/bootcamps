@@ -4,325 +4,323 @@
 import type { BootcampEvent } from "../../model/types";
 
 const conteudo: BootcampEvent["content"] = {
-  longDescription:
-    "Em 21 e 22 de janeiro de 2023, a Prefeitura de Juiz de Fora e o Moinho realizaram o Hackathon de Inovação Social, com apoio do GDG Juiz de Fora, da Zero40, do Critt da UFJF e do Sebrae. Equipes de estudantes, profissionais e empreendedores desenvolveram soluções tecnológicas para desafios de saúde e educação levantados com alunos da rede municipal, com mentorias e conversas com empreendedores. As melhores equipes receberam seis meses de acesso ao hub de inovação do Moinho. Douglas fez parte da equipe voluntária de apoio que organizou o evento, da preparação, meses antes, ao encerramento.",
-  paragraphs: [
+  "longDescription": "Em 21 e 22 de janeiro de 2023, a Prefeitura de Juiz de Fora e o Moinho realizaram o Hackathon de Inovação Social, com apoio do GDG Juiz de Fora, da Zero40, do Critt da UFJF e do Sebrae. Equipes de estudantes, profissionais e empreendedores desenvolveram soluções tecnológicas para desafios de saúde e educação levantados com alunos da rede municipal, com mentorias e conversas com empreendedores. As melhores equipes receberam seis meses de acesso ao hub de inovação do Moinho. Douglas fez parte da equipe voluntária de apoio que organizou o evento, da preparação, meses antes, ao encerramento.",
+  "paragraphs": [
     "O Hackathon de Inovação Social foi uma maratona de dois dias realizada em 21 e 22 de janeiro de 2023 pela Prefeitura de Juiz de Fora em parceria com o Moinho, hub de inovação e empreendedorismo instalado num antigo moinho de farinha da zona norte da cidade, retrofitado para receber startups, empresas e atividades de educação.",
     "O evento deu continuidade a uma agenda de inovação social na cidade: em novembro de 2022, o Moinho havia recebido o I Festival de Inovação Social de Juiz de Fora, com mesas sobre saúde e educação e apoio da Secretaria de Desenvolvimento Sustentável e Inclusivo, da Inovação e Competitividade (Sedic) da prefeitura. No hackathon, os desafios também foram de saúde e educação, levantados com alunos da rede municipal.",
     "Equipes de estudantes, profissionais e empreendedores trabalharam em soluções tecnológicas para esses desafios, com mentorias, conversas com empreendedores, prototipação em equipe e apresentação final das soluções. As melhores equipes receberam seis meses de acesso ao hub de inovação do Moinho. As regras de formação de times eram abertas: bastavam três pessoas, de qualquer perfil, sem obrigação de ter um dev ou um empreendedor no grupo, e havia três caminhos para entrar num time: participar dos encontros online na semana anterior, inscrever-se com um time já montado ou se juntar a uma equipe na primeira hora do evento.",
-    'Os bastidores começaram bem antes do fim de semana da maratona. Os registros de Douglas mostram a preparação desde outubro de 2022: encontros da comunidade no Moinho para mobilizar voluntários, a criação da identidade visual (a arte do crachá imita uma tela de login, com o campo "LOGIN:" para o nome do participante, e a barra de logos dos realizadores e apoiadores), a aprovação de arte do cordão de crachá com o fornecedor e, em dezembro, um encontro para ler os desafios que seriam resolvidos no hackathon. A data foi remarcada para 21 e 22 de janeiro, com inscrições pelo site do evento até 16 de janeiro.',
+    "Os bastidores começaram bem antes do fim de semana da maratona. Os registros de Douglas mostram a preparação desde outubro de 2022: encontros da comunidade no Moinho para mobilizar voluntários, a criação da identidade visual (a arte do crachá imita uma tela de login, com o campo \"LOGIN:\" para o nome do participante, e a barra de logos dos realizadores e apoiadores), a aprovação de arte do cordão de crachá com o fornecedor e, em dezembro, um encontro para ler os desafios que seriam resolvidos no hackathon. A data foi remarcada para 21 e 22 de janeiro, com inscrições pelo site do evento até 16 de janeiro.",
     "Na véspera e durante a maratona, o trabalho da equipe de apoio foi de logística e acolhimento: montar os kits e separar camisetas e cordões, fazer as compras de lanches e café para atravessar a madrugada (a lista anotada em post-it incluía macarrão instantâneo, pipoca, energético, cafeteira e cápsulas), organizar o espaço e conduzir a abertura, com Douglas chamando os participantes no megafone. Uma ideia simples virou exemplo de inovação social dentro do próprio evento: o café expresso era vendido por R$ 3, com pagamento numa caixinha ou por Pix, e o lucro foi destinado a uma ONG da cidade.",
     "Para a equipe de apoio, foram cerca de 30 horas de atividades seguidas, da recepção à foto oficial e ao anúncio das equipes premiadas. Depois do encerramento, as fotos foram reunidas num álbum compartilhado com os participantes, e o Sebrae Minas divulgou o evento nas suas redes. A mensagem final no grupo dos participantes resumiu o espírito: ganhou a cidade e ganhou o ecossistema de inovação de Juiz de Fora.",
     "Organizar um hackathon ensina habilidades que nenhum curso técnico cobre: planejar com meses de antecedência, trabalhar com voluntários, negociar com fornecedores (crachá, cordão, camisetas), cuidar de orçamento e compras, comunicar regras de forma clara e manter a energia de todo mundo durante um fim de semana inteiro. Para quem está entrando em tecnologia, ser voluntário na organização de um evento de comunidade é uma das formas mais rápidas de conhecer pessoas do ecossistema e de mostrar responsabilidade na prática. Douglas levou essa experiência para os eventos que organizou depois, como o CodeXperience e o DevOpsDays Juiz de Fora.",
     "Hackathons de inovação social costumam ser abertos a qualquer pessoa interessada, de programadores a profissionais de saúde, educação, design e negócios, porque resolver um problema público exige conhecer o contexto tanto quanto a tecnologia. Em muitos hackathons a participação é gratuita; neste, a inscrição era feita pelo site do evento, com desconto para quem levasse amigos, e as equipes podiam ser formadas antes ou durante o evento.",
-    "Para a carreira, a experiência ensina a trabalhar sob prazo curto, priorizar o essencial de um protótipo e explicar uma solução para quem não é técnico. Quando o desafio vem do poder público, há o ganho extra de entender como funcionam escolas e unidades de saúde, e de conhecer gestores e empreendedores interessados em levar as ideias adiante.",
+    "Para a carreira, a experiência ensina a trabalhar sob prazo curto, priorizar o essencial de um protótipo e explicar uma solução para quem não é técnico. Quando o desafio vem do poder público, há o ganho extra de entender como funcionam escolas e unidades de saúde, e de conhecer gestores e empreendedores interessados em levar as ideias adiante."
   ],
-  videoUrl: "https://www.youtube.com/embed/WW8qL1QAhOE",
-  gallery: [
+  "videoUrl": "https://www.youtube.com/embed/WW8qL1QAhOE",
+  "gallery": [
     {
-      id: "hackathon-inovacao-social-jf-1",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/1.webp",
-      type: "image",
-      alt: "Arte oficial de divulgação do hackathon",
+      "id": "hackathon-inovacao-social-jf-1",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/1.webp",
+      "type": "image",
+      "alt": "Arte oficial de divulgação do hackathon"
     },
     {
-      id: "hackathon-inovacao-social-jf-2",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/2.webp",
-      type: "image",
-      alt: "Abertura com participantes na arquibancada",
+      "id": "hackathon-inovacao-social-jf-2",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/2.webp",
+      "type": "image",
+      "alt": "Abertura com participantes na arquibancada"
     },
     {
-      id: "hackathon-inovacao-social-jf-3",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/3.webp",
-      type: "image",
-      alt: "Vista panorâmica do espaço do Moinho durante a maratona",
+      "id": "hackathon-inovacao-social-jf-3",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/3.webp",
+      "type": "image",
+      "alt": "Vista panorâmica do espaço do Moinho durante a maratona"
     },
     {
-      id: "hackathon-inovacao-social-jf-4",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/4.webp",
-      type: "image",
-      alt: "Selfie no espaço do evento",
+      "id": "hackathon-inovacao-social-jf-4",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/4.webp",
+      "type": "image",
+      "alt": "Selfie no espaço do evento"
     },
     {
-      id: "hackathon-inovacao-social-jf-5",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/5.webp",
-      type: "image",
-      alt: "Auditório cheio na abertura do hackathon no Moinho",
+      "id": "hackathon-inovacao-social-jf-5",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/5.webp",
+      "type": "image",
+      "alt": "Auditório cheio na abertura do hackathon no Moinho"
     },
     {
-      id: "hackathon-inovacao-social-jf-6",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/6.webp",
-      type: "image",
-      alt: "Equipes trabalhando em mesas durante o hackathon",
+      "id": "hackathon-inovacao-social-jf-6",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/6.webp",
+      "type": "image",
+      "alt": "Equipes trabalhando em mesas durante o hackathon"
     },
     {
-      id: "hackathon-inovacao-social-jf-7",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/7.webp",
-      type: "image",
-      alt: "Participantes reunidos em roda durante uma das etapas do hackathon",
+      "id": "hackathon-inovacao-social-jf-7",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/7.webp",
+      "type": "image",
+      "alt": "Participantes reunidos em roda durante uma das etapas do hackathon"
     },
     {
-      id: "hackathon-inovacao-social-jf-8",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/8.webp",
-      type: "image",
-      alt: "Foto oficial com os participantes do hackathon",
+      "id": "hackathon-inovacao-social-jf-8",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/8.webp",
+      "type": "image",
+      "alt": "Foto oficial com os participantes do hackathon"
     },
     {
-      id: "hackathon-inovacao-social-jf-9",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/9.webp",
-      type: "image",
-      alt: "Crachá do I Festival de Inovação Social (novembro de 2022), evento que antecedeu o hackathon",
+      "id": "hackathon-inovacao-social-jf-9",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/9.webp",
+      "type": "image",
+      "alt": "Crachá do I Festival de Inovação Social (novembro de 2022), evento que antecedeu o hackathon"
     },
     {
-      id: "hackathon-inovacao-social-jf-10",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/10.webp",
-      type: "image",
-      alt: "Chamada para a semana de design thinking que antecedeu o hackathon",
+      "id": "hackathon-inovacao-social-jf-10",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/10.webp",
+      "type": "image",
+      "alt": "Chamada para a semana de design thinking que antecedeu o hackathon"
     },
     {
-      id: "hackathon-inovacao-social-jf-11",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/11.webp",
-      type: "image",
-      alt: "Foto oficial com todos os participantes no auditório",
+      "id": "hackathon-inovacao-social-jf-11",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/11.webp",
+      "type": "image",
+      "alt": "Foto oficial com todos os participantes no auditório"
     },
     {
-      id: "hackathon-inovacao-social-jf-12",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/12.webp",
-      type: "image",
-      alt: "Slide de checkpoint com as entregas esperadas das equipes",
+      "id": "hackathon-inovacao-social-jf-12",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/12.webp",
+      "type": "image",
+      "alt": "Slide de checkpoint com as entregas esperadas das equipes"
     },
     {
-      id: "hackathon-inovacao-social-jf-13",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/13.webp",
-      type: "image",
-      alt: "Kits de boas-vindas dos participantes sobre a mesa",
+      "id": "hackathon-inovacao-social-jf-13",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/13.webp",
+      "type": "image",
+      "alt": "Kits de boas-vindas dos participantes sobre a mesa"
     },
     {
-      id: "hackathon-inovacao-social-jf-14",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/14.webp",
-      type: "image",
-      alt: "Tela com o placar final do hackathon",
+      "id": "hackathon-inovacao-social-jf-14",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/14.webp",
+      "type": "image",
+      "alt": "Tela com o placar final do hackathon"
     },
     {
-      id: "hackathon-inovacao-social-jf-15",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/15.webp",
-      type: "image",
-      alt: "Arte de divulgação com as datas e as inscrições do hackathon",
+      "id": "hackathon-inovacao-social-jf-15",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/15.webp",
+      "type": "image",
+      "alt": "Arte de divulgação com as datas e as inscrições do hackathon"
     },
     {
-      id: "hackathon-inovacao-social-jf-16",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/16.webp",
-      type: "image",
-      alt: "Regras de formação das equipes: pelo menos três pessoas por time",
+      "id": "hackathon-inovacao-social-jf-16",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/16.webp",
+      "type": "image",
+      "alt": "Regras de formação das equipes: pelo menos três pessoas por time"
     },
     {
-      id: "hackathon-inovacao-social-jf-17",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/17.webp",
-      type: "image",
-      alt: "Kits dos participantes separados antes da abertura",
+      "id": "hackathon-inovacao-social-jf-17",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/17.webp",
+      "type": "image",
+      "alt": "Kits dos participantes separados antes da abertura"
     },
     {
-      id: "hackathon-inovacao-social-jf-18",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/18.webp",
-      type: "image",
-      alt: "Lanches e frutas para a maratona",
+      "id": "hackathon-inovacao-social-jf-18",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/18.webp",
+      "type": "image",
+      "alt": "Lanches e frutas para a maratona"
     },
     {
-      id: "hackathon-inovacao-social-jf-19",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/19.webp",
-      type: "image",
-      alt: "Equipes trabalhando nas mesas durante o primeiro dia",
+      "id": "hackathon-inovacao-social-jf-19",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/19.webp",
+      "type": "image",
+      "alt": "Equipes trabalhando nas mesas durante o primeiro dia"
     },
     {
-      id: "hackathon-inovacao-social-jf-20",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/20.webp",
-      type: "image",
-      alt: "Equipe discutindo o protótipo em volta do notebook",
+      "id": "hackathon-inovacao-social-jf-20",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/20.webp",
+      "type": "image",
+      "alt": "Equipe discutindo o protótipo em volta do notebook"
     },
     {
-      id: "hackathon-inovacao-social-jf-21",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/21.webp",
-      type: "image",
-      alt: "Código aberto no notebook durante a madrugada da maratona",
+      "id": "hackathon-inovacao-social-jf-21",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/21.webp",
+      "type": "image",
+      "alt": "Código aberto no notebook durante a madrugada da maratona"
     },
     {
-      id: "hackathon-inovacao-social-jf-22",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/22.webp",
-      type: "image",
-      alt: "Abertura com a apresentação do desafio no telão",
+      "id": "hackathon-inovacao-social-jf-22",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/22.webp",
+      "type": "image",
+      "alt": "Abertura com a apresentação do desafio no telão"
     },
     {
-      id: "hackathon-inovacao-social-jf-23",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/23.webp",
-      type: "image",
-      alt: "Participantes reunidos no auditório do Moinho",
+      "id": "hackathon-inovacao-social-jf-23",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/23.webp",
+      "type": "image",
+      "alt": "Participantes reunidos no auditório do Moinho"
     },
     {
-      id: "hackathon-inovacao-social-jf-24",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/24.webp",
-      type: "image",
-      alt: "Pausa para descanso durante a virada da noite",
+      "id": "hackathon-inovacao-social-jf-24",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/24.webp",
+      "type": "image",
+      "alt": "Pausa para descanso durante a virada da noite"
     },
     {
-      id: "hackathon-inovacao-social-jf-25",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/25.webp",
-      type: "image",
-      alt: "Apresentação de uma equipe para a banca",
+      "id": "hackathon-inovacao-social-jf-25",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/25.webp",
+      "type": "image",
+      "alt": "Apresentação de uma equipe para a banca"
     },
     {
-      id: "hackathon-inovacao-social-jf-26",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/26.webp",
-      type: "image",
-      alt: "Foto oficial com participantes, mentores e organização",
+      "id": "hackathon-inovacao-social-jf-26",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/26.webp",
+      "type": "image",
+      "alt": "Foto oficial com participantes, mentores e organização"
     },
     {
-      id: "hackathon-inovacao-social-jf-27",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/27.webp",
-      type: "image",
-      alt: "Anúncio das equipes premiadas no encerramento",
+      "id": "hackathon-inovacao-social-jf-27",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/27.webp",
+      "type": "image",
+      "alt": "Anúncio das equipes premiadas no encerramento"
     },
     {
-      id: "hackathon-inovacao-social-jf-28",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/28.webp",
-      type: "image",
-      alt: "Foto oficial com todos os participantes do hackathon",
+      "id": "hackathon-inovacao-social-jf-28",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/28.webp",
+      "type": "image",
+      "alt": "Foto oficial com todos os participantes do hackathon"
     },
     {
-      id: "hackathon-inovacao-social-jf-29",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/29.webp",
-      type: "image",
-      alt: "Participantes reunidos no auditório no encerramento",
+      "id": "hackathon-inovacao-social-jf-29",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/29.webp",
+      "type": "image",
+      "alt": "Participantes reunidos no auditório no encerramento"
     },
     {
-      id: "hackathon-inovacao-social-jf-30",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/30.webp",
-      type: "image",
-      alt: "Organizadores e voluntários diante do mapa-múndi do espaço",
+      "id": "hackathon-inovacao-social-jf-30",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/30.webp",
+      "type": "image",
+      "alt": "Organizadores e voluntários diante do mapa-múndi do espaço"
     },
     {
-      id: "hackathon-inovacao-social-jf-31",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/31.webp",
-      type: "image",
-      alt: "Vista panorâmica do salão com as equipes trabalhando",
+      "id": "hackathon-inovacao-social-jf-31",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/31.webp",
+      "type": "image",
+      "alt": "Vista panorâmica do salão com as equipes trabalhando"
     },
     {
-      id: "hackathon-inovacao-social-jf-32",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/32.webp",
-      type: "image",
-      alt: "Grupo de participantes na chegada, com os brindes do evento",
+      "id": "hackathon-inovacao-social-jf-32",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/32.webp",
+      "type": "image",
+      "alt": "Grupo de participantes na chegada, com os brindes do evento"
     },
     {
-      id: "hackathon-inovacao-social-jf-33",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/33.webp",
-      type: "image",
-      alt: "Arte de divulgação com a nova data do hackathon, 21 e 22 de janeiro",
+      "id": "hackathon-inovacao-social-jf-33",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/33.webp",
+      "type": "image",
+      "alt": "Arte de divulgação com a nova data do hackathon, 21 e 22 de janeiro"
     },
     {
-      id: "hackathon-inovacao-social-jf-34",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/34.webp",
-      type: "image",
-      alt: "Participantes conversando no lounge do espaço",
+      "id": "hackathon-inovacao-social-jf-34",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/34.webp",
+      "type": "image",
+      "alt": "Participantes conversando no lounge do espaço"
     },
     {
-      id: "hackathon-inovacao-social-jf-35",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/35.webp",
-      type: "image",
-      alt: "Selfie do autor com um grupo de participantes",
+      "id": "hackathon-inovacao-social-jf-35",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/35.webp",
+      "type": "image",
+      "alt": "Selfie do autor com um grupo de participantes"
     },
     {
-      id: "hackathon-inovacao-social-jf-36",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/36.webp",
-      type: "image",
-      alt: "Notebook com código durante a maratona",
+      "id": "hackathon-inovacao-social-jf-36",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/36.webp",
+      "type": "image",
+      "alt": "Notebook com código durante a maratona"
     },
     {
-      id: "hackathon-inovacao-social-jf-37",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/37.webp",
-      type: "image",
-      alt: "Participantes circulando entre as mesas do salão",
+      "id": "hackathon-inovacao-social-jf-37",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/37.webp",
+      "type": "image",
+      "alt": "Participantes circulando entre as mesas do salão"
     },
     {
-      id: "hackathon-inovacao-social-jf-38",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/38.webp",
-      type: "image",
-      alt: "Equipe trabalhando em uma das mesas",
+      "id": "hackathon-inovacao-social-jf-38",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/38.webp",
+      "type": "image",
+      "alt": "Equipe trabalhando em uma das mesas"
     },
     {
-      id: "hackathon-inovacao-social-jf-39",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/39.webp",
-      type: "image",
-      alt: "Participantes descansando nos pufes durante a madrugada",
+      "id": "hackathon-inovacao-social-jf-39",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/39.webp",
+      "type": "image",
+      "alt": "Participantes descansando nos pufes durante a madrugada"
     },
     {
-      id: "hackathon-inovacao-social-jf-40",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/40.webp",
-      type: "image",
-      alt: "Equipes programando no auditório",
+      "id": "hackathon-inovacao-social-jf-40",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/40.webp",
+      "type": "image",
+      "alt": "Equipes programando no auditório"
     },
     {
-      id: "hackathon-inovacao-social-jf-41",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/41.webp",
-      type: "image",
-      alt: "Equipe reunida para foto",
+      "id": "hackathon-inovacao-social-jf-41",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/41.webp",
+      "type": "image",
+      "alt": "Equipe reunida para foto"
     },
     {
-      id: "hackathon-inovacao-social-jf-42",
-      url: "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/42.webp",
-      type: "image",
-      alt: "Participante com os brindes do evento",
-    },
+      "id": "hackathon-inovacao-social-jf-42",
+      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/42.webp",
+      "type": "image",
+      "alt": "Participante com os brindes do evento"
+    }
   ],
-  curriculum: [
+  "curriculum": [
     "Desafios reais de saúde e educação",
     "Mentorias com empreendedores",
     "Prototipação em equipe",
     "Apresentação das soluções",
     "Organização voluntária: kits, crachás, cordões e alimentação",
     "Comunicação com participantes: regras de times e encontros online",
-    "Abertura e condução de um evento de 24 horas",
+    "Abertura e condução de um evento de 24 horas"
   ],
-  officialLink:
-    "https://tribunademinas.com.br/noticias/cidade/18-01-2023/pjf-e-moinho-realizam-hackathon-para-projetos-de-tecnologia-nas-areas-de-saude-e-educacao.html",
-  sources: [
+  "officialLink": "https://tribunademinas.com.br/noticias/cidade/18-01-2023/pjf-e-moinho-realizam-hackathon-para-projetos-de-tecnologia-nas-areas-de-saude-e-educacao.html",
+  "sources": [
     {
-      label: "Forbes Brasil: Juiz de Fora ganha hub de inovação e empreendedorismo (15/04/2021)",
-      url: "https://forbes.com.br/forbes-tech/2021/04/juiz-de-fora-ganha-hub-de-inovacao-e-empreendedorismo/",
+      "label": "Forbes Brasil: Juiz de Fora ganha hub de inovação e empreendedorismo (15/04/2021)",
+      "url": "https://forbes.com.br/forbes-tech/2021/04/juiz-de-fora-ganha-hub-de-inovacao-e-empreendedorismo/"
     },
     {
-      label: "Tribuna de Minas: I Festival de Inovação Social de Juiz de Fora acontece nesta quinta e sexta (01/11/2022)",
-      url: "https://tribunademinas.com.br/?p=500123",
-    },
+      "label": "Tribuna de Minas: I Festival de Inovação Social de Juiz de Fora acontece nesta quinta e sexta (01/11/2022)",
+      "url": "https://tribunademinas.com.br/?p=500123"
+    }
   ],
-  relacionados: [
+  "relacionados": [
     {
-      tipo: "blog",
-      id: "bastidores-de-um-hackathon-de-comunidade",
-      projeto: "learn-tech",
-      titulo: "Bastidores de um hackathon de comunidade: o que acontece antes, durante e depois das 24 horas",
-      url: "https://learn-tech-pied.vercel.app/blog/bastidores-de-um-hackathon-de-comunidade",
+      "tipo": "blog",
+      "id": "bastidores-de-um-hackathon-de-comunidade",
+      "projeto": "learn-tech",
+      "titulo": "Bastidores de um hackathon de comunidade: o que acontece antes, durante e depois das 24 horas",
+      "url": "https://learn-tech-pied.vercel.app/blog/bastidores-de-um-hackathon-de-comunidade"
     },
     {
-      tipo: "blog",
-      id: "como-organizar-evento-de-comunidade-tech",
-      projeto: "learn-tech",
-      titulo: "Como organizar um evento de comunidade tech, do propósito ao pós-evento",
-      url: "https://learn-tech-pied.vercel.app/blog/como-organizar-evento-de-comunidade-tech",
+      "tipo": "blog",
+      "id": "como-organizar-evento-de-comunidade-tech",
+      "projeto": "learn-tech",
+      "titulo": "Como organizar um evento de comunidade tech, do propósito ao pós-evento",
+      "url": "https://learn-tech-pied.vercel.app/blog/como-organizar-evento-de-comunidade-tech"
     },
     {
-      tipo: "programas",
-      id: "503",
-      projeto: "learn-tech",
-      titulo: "MVP na Prática: Do Briefing à Validação com Baixo Custo",
-      url: "https://learn-tech-pied.vercel.app/program/produtos-digitais/503",
+      "tipo": "programas",
+      "id": "503",
+      "projeto": "learn-tech",
+      "titulo": "MVP na Prática: Do Briefing à Validação com Baixo Custo",
+      "url": "https://learn-tech-pied.vercel.app/program/produtos-digitais/503"
     },
     {
-      tipo: "eventos",
-      id: "fator-s-challenge",
-      projeto: "bootcamps",
-      titulo: "Fator S Challenge 2023",
-      url: "https://bootcamps-dun.vercel.app/event/fator-s-challenge",
-    },
-  ],
+      "tipo": "eventos",
+      "id": "fator-s-challenge",
+      "projeto": "bootcamps",
+      "titulo": "Fator S Challenge 2023",
+      "url": "https://bootcamps-dun.vercel.app/event/fator-s-challenge"
+    }
+  ]
 };
 
 export default conteudo;

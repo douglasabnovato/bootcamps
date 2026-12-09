@@ -39,10 +39,20 @@ const events = await Promise.all(
   }),
 );
 
+/* O pedaço do content de cada evento (o Vite o nomeia <slug>-<hash>.js), para o modulepreload na página do evento: sem
+   ele, o content só é pedido depois que o Detail baixa e monta (R19 da Esp UX/UI do item 41). Tem de haver exatamente 1:
+   um slug igual ao nome de outro pedaço (como "utils") daria 2, e o build para. */
+const ASSETS = fs.readdirSync(path.join(DIST, "assets"));
+const pedacoDoConteudo = (slug) => {
+  const achados = ASSETS.filter((n) => n.startsWith(`${slug}-`) && /^-[A-Za-z0-9_-]{8}\.js$/.test(n.slice(slug.length)));
+  if (achados.length !== 1) throw new Error(`prerender: ${achados.length} pedaço(s) do content de ${slug} em dist/assets; o esperado é 1`);
+  return `/assets/${achados[0]}`;
+};
+
 for (const evento of events) {
   const pasta = path.join(DIST, "event", evento.slug);
   fs.mkdirSync(pasta, { recursive: true });
-  fs.writeFileSync(path.join(pasta, "index.html"), montarPaginaDoEvento(html, evento));
+  fs.writeFileSync(path.join(pasta, "index.html"), montarPaginaDoEvento(html, evento, [pedacoDoConteudo(evento.slug)]));
 }
 fs.writeFileSync(path.join(DIST, "404.html"), montarPagina404(html));
 
