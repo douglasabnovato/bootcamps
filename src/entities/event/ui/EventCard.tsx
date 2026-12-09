@@ -2,11 +2,11 @@
 
 import { m } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ROTULO_CATEGORIA, type BootcampEvent } from "../model/types";
+import { ROTULO_CATEGORIA, type BootcampEventCard } from "../model/types";
 import { Badge } from "./badge/Badge";
 
 interface EventCardProps {
-  event: BootcampEvent;
+  event: BootcampEventCard;
   /** Card visível sem rolar (o primeiro da grade): a capa é o LCP, então carrega já e com prioridade alta. */
   prioritario?: boolean;
 }

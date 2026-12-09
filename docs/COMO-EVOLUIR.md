@@ -4,7 +4,7 @@ Guia curto para mudar o site com segurança. Os eventos e as formações **não 
 
 ## 1. O que é
 - SPA em React, TypeScript e Vite, publicada na Vercel (`bootcamps-dun.vercel.app`) a partir da `main`.
-- Os dados vêm de `/v1/bootcamps/eventos.json` da API. Sem API, o site usa a cópia gerada `events.data.ts`.
+- Os dados vêm de `/v1/bootcamps/eventos.json` da API. Sem API, o site usa a cópia gerada, dividida em 2 (ADR 15 do learntech-content, 09/12/2026): `events.data.ts` só com os cards, que a home usa, e `conteudo/<slug>.ts` com o content de cada evento, que o detalhe baixa sob demanda (`conteudoLocal.ts`). O `eventosCompletos.ts` junta os 2 de uma vez e é só para os testes.
 
 ## 2. Onde fica cada coisa (arquitetura por camadas)
 | Pasta ou arquivo | Papel |
@@ -14,7 +14,8 @@ Guia curto para mudar o site com segurança. Os eventos e as formações **não 
 | `src/features/event-filter/` | Busca e filtro por status e categoria (funções puras `filtrarEventos` e `buscarEventos`, com teste, e o componente) |
 | `src/entities/event/model/types.ts` | Tipo `BootcampEvent`. Precisa bater com o schema da API (`learntech-content/src/schemas/bootcamps.ts`) |
 | `src/entities/event/api/eventApi.ts` | Busca na API, com a reserva |
-| `src/entities/event/api/events.data.ts` | **Gerado** pela API (`npm run copias` em `learntech-content`). Não edite à mão |
+| `src/entities/event/api/events.data.ts` | **Gerado** pela API (`npm run copias` em `learntech-content`): só os campos de card. Não edite à mão |
+| `src/entities/event/api/conteudo/<slug>.ts` | **Gerado** pela API, um por evento: o content, carregado no detalhe. Não edite à mão |
 | `src/shared/config/ecossistema.ts` | URL base dos quatro sites, usada quando um relacionado vem sem `url` |
 | `src/shared/ui/` | Componentes compartilhados (galeria, layout, rodapé) |
 

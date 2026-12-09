@@ -1,6 +1,6 @@
 /* filtrarEventos.ts — regra pura do filtro da Home: status, categoria e busca por texto, lidos da URL e aplicados à lista. */
 
-import { ROTULO_CATEGORIA, type BootcampEvent, type EventCategory, type EventStatus } from "../../../entities/event/model/types";
+import { ROTULO_CATEGORIA, type BootcampEventCard, type EventCategory, type EventStatus } from "../../../entities/event/model/types";
 
 export { ROTULO_CATEGORIA };
 
@@ -57,7 +57,7 @@ export function normalizarTexto(texto: string): string {
 }
 
 /* Busca por título e instituição, sem diferença de acento e caixa. Cada palavra precisa aparecer em algum dos dois. */
-export function buscarEventos(eventos: BootcampEvent[], busca: string | undefined): BootcampEvent[] {
+export function buscarEventos(eventos: BootcampEventCard[], busca: string | undefined): BootcampEventCard[] {
   const termos = normalizarTexto(busca ?? "")
     .split(/\s+/)
     .filter(Boolean);
@@ -69,7 +69,7 @@ export function buscarEventos(eventos: BootcampEvent[], busca: string | undefine
 }
 
 /* Aplica status, categoria e busca juntos, sem mudar a ordem original da lista. */
-export function filtrarEventos(eventos: BootcampEvent[], filtro: FiltroEventos): BootcampEvent[] {
+export function filtrarEventos(eventos: BootcampEventCard[], filtro: FiltroEventos): BootcampEventCard[] {
   return buscarEventos(eventos, filtro.busca).filter(
     (evento) =>
       (filtro.status === "todos" || evento.status === filtro.status) &&
@@ -79,7 +79,7 @@ export function filtrarEventos(eventos: BootcampEvent[], filtro: FiltroEventos):
 
 /* Contagem por categoria respeitando o status e a busca, na ordem do schema e só com categorias presentes na lista inteira. */
 export function contarPorCategoria(
-  eventos: BootcampEvent[],
+  eventos: BootcampEventCard[],
   status: FiltroStatus,
   busca?: string,
 ): { categoria: EventCategory; total: number }[] {
@@ -91,7 +91,7 @@ export function contarPorCategoria(
 }
 
 /* Contagem por status respeitando a categoria e a busca. */
-export function contarPorStatus(eventos: BootcampEvent[], categoria: FiltroCategoria, busca?: string): Record<FiltroStatus, number> {
+export function contarPorStatus(eventos: BootcampEventCard[], categoria: FiltroCategoria, busca?: string): Record<FiltroStatus, number> {
   const daLista = filtrarEventos(eventos, { status: "todos", categoria, busca });
   return {
     todos: daLista.length,

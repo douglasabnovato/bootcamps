@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import html from "../../../index.html?raw";
-import { events } from "../../entities/event/api/events.data";
+import { eventosCompletos as events } from "../../entities/event/api/eventosCompletos";
 import type { BootcampEvent } from "../../entities/event/model/types";
 import {
   capaDoPrimeiroCard,

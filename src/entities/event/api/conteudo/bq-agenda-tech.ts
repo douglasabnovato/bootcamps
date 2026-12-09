@@ -1,0 +1,59 @@
+/* GERADO por learntech-content/scripts/exportar-copias.mjs a partir de content/bootcamps/eventos/*.json (o content de bq-agenda-tech).
+   Não edite à mão: mude o conteúdo na API e rode o script de novo. */
+
+import type { BootcampEvent } from "../../model/types";
+
+const conteudo: BootcampEvent["content"] = {
+  longDescription:
+    "O BQ Agenda Tech é um evento de café e tecnologia pensado para fomentar o ecossistema local e acelerar negócios, reunindo palestrantes, apoiadores e parceiros num encontro presencial. Nos materiais de divulgação ele também aparece como BQ Café e Tecnologia, e a ideia cabe numa frase: é tomar café e entender de tecnologia. A proposta é integrar o setor de serviços e produtos com o universo tech para criar, validar e acelerar negócios, aproximando o setor de serviços tradicional das soluções tecnológicas e abrindo espaço para networking real e parcerias em Juiz de Fora. O evento se apoia em três pilares: Integração, com autônomos e desenvolvedores no mesmo ecossistema; Negócios, com foco em gerar valor e contratos; e Comunidade, para fortalecer o cenário tech local. O formato planejado é presencial, com inscrições gratuitas, vagas limitadas e palestrantes convidados. O local previsto é a BQ Spazio Coworking, no Shopping Spazio Design (Ladeira Alexandre Leonel, 113, São Mateus, Juiz de Fora - MG). A realização é da BQ Spazio, que oferece a infraestrutura, em conjunto com Douglas Abnovato na curadoria técnica e de conteúdo, com apoio de parceiros de mídia e de coffee break. A primeira edição ainda está em fase de organização: data, palestrantes, temas e divulgação estão em andamento e serão publicados quando forem confirmados.",
+  paragraphs: [
+    "O BQ Agenda Tech, que nos materiais de divulgação também aparece como BQ Café e Tecnologia, é um encontro presencial de café e tecnologia idealizado em Juiz de Fora (MG). A proposta cabe numa frase: tomar café e entender de tecnologia. A realização é da BQ Spazio, que oferece a infraestrutura, com curadoria técnica e de conteúdo de Douglas Abnovato e apoio de parceiros de mídia e de coffee break.",
+    "O objetivo é aproximar o setor de serviços e produtos tradicional das soluções tecnológicas para criar, validar e acelerar negócios. Para isso, o evento se apoia em três pilares: Integração, que coloca autônomos e desenvolvedores no mesmo ecossistema; Negócios, com foco em gerar valor e contratos; e Comunidade, para fortalecer o cenário tech local.",
+    "O formato planejado reúne palestras com convidados do ecossistema local, uma rodada de apresentação de apoiadores e parceiros e tempo dedicado ao networking entre participantes. As inscrições estão previstas como gratuitas e com vagas limitadas. O local previsto é a BQ Spazio Coworking, no Shopping Spazio Design (Ladeira Alexandre Leonel, 113, São Mateus, Juiz de Fora - MG).",
+    "A primeira edição ainda está em fase de organização. Data, palestrantes, temas e canais de inscrição serão publicados quando forem confirmados, e esta página será atualizada com essas informações.",
+    "Encontros curtos e locais como este funcionam como porta de entrada para o ecossistema de tecnologia de uma cidade: permitem conhecer profissionais e empresas da região, entender que problemas os negócios tradicionais enfrentam e encontrar oportunidades de projeto ou parceria que dificilmente surgem em eventos online.",
+  ],
+  videoUrl: "",
+  gallery: [],
+  curriculum: [
+    "Localização e estrutura do evento",
+    "Palestras com convidados do ecossistema local",
+    "Rodada de apoiadores e parceiros",
+    "Networking entre participantes",
+    "Pilar Integração: autônomos e desenvolvedores no mesmo ecossistema",
+    "Pilar Negócios: foco em gerar valor e contratos",
+    "Pilar Comunidade: fortalecimento do cenário tech local",
+  ],
+  officialLink: "",
+  sources: [
+    {
+      label: "Sympla: perfil do produtor BQ Escritórios (unidade Juiz de Fora no Shopping Spazio Design)",
+      url: "https://www.sympla.com.br/produtor/bqescritorios",
+    },
+  ],
+  relacionados: [
+    {
+      tipo: "blog",
+      id: "eventos-de-comunidade-tech",
+      projeto: "learn-tech",
+      titulo: "O que um evento de comunidade tech ensina que nenhum curso ensina",
+      url: "https://learn-tech-pied.vercel.app/blog/eventos-de-comunidade-tech",
+    },
+    {
+      tipo: "eventos",
+      id: "capivara-tech-juiz-de-fora",
+      projeto: "bootcamps",
+      titulo: "Encontros Capivara Tech e Pcamp Pocket Juiz de Fora",
+      url: "https://bootcamps-dun.vercel.app/event/capivara-tech-juiz-de-fora",
+    },
+    {
+      tipo: "eventos",
+      id: "gdg-jf",
+      projeto: "bootcamps",
+      titulo: "Encontros GDG Juiz de Fora",
+      url: "https://bootcamps-dun.vercel.app/event/gdg-jf",
+    },
+  ],
+};
+
+export default conteudo;

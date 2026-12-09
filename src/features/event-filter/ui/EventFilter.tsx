@@ -1,7 +1,7 @@
 /* EventFilter.tsx — busca por texto, botões de status e chips de categoria da Home, com a contagem de cada opção. */
 
 import { Search } from "lucide-react";
-import type { BootcampEvent } from "../../../entities/event/model/types";
+import type { BootcampEventCard } from "../../../entities/event/model/types";
 import { cn } from "../../../shared/ui/lib/utils";
 import {
   BUSCA_MAXIMA,
@@ -13,7 +13,7 @@ import {
 } from "../model/filtrarEventos";
 
 interface EventFilterProps {
-  eventos: BootcampEvent[];
+  eventos: BootcampEventCard[];
   filtro: FiltroEventos;
   aoMudar: (filtro: FiltroEventos) => void;
 }

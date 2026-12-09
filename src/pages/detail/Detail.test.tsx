@@ -7,7 +7,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { events } from "../../entities/event/api/events.data";
+import { eventosCompletos as events } from "../../entities/event/api/eventosCompletos";
 import type { BootcampEvent } from "../../entities/event/model/types";
 import { Detail } from "./Detail";
 

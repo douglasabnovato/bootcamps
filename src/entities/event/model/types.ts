@@ -73,3 +73,7 @@ export interface BootcampEvent {
     relacionados?: { tipo: string; id: string; projeto?: string; titulo?: string; url?: string }[];
   };
 }
+
+/* O evento sem o `content`: o que a home, os filtros e a grade do prerender usam. A cópia local (events.data.ts) só traz
+   isto, e o content de cada evento fica em api/conteudo/<slug>.ts, carregado no detalhe (ADR 15 do learntech-content). */
+export type BootcampEventCard = Omit<BootcampEvent, "content">;

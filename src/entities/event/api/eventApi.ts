@@ -1,6 +1,7 @@
 // src/entities/event/api/eventApi.ts
-import type { BootcampEvent } from "../model/types";
+import type { BootcampEvent, BootcampEventCard } from "../model/types";
 import { events } from "./events.data";
+import { eventoLocalCompleto } from "./conteudoLocal";
 import { buscarRecurso, resolverMidia, API_URL } from "../../../shared/api/learntechContent";
 
 /**
@@ -11,7 +12,7 @@ export const eventApi = {
   /**
    * Busca todos os eventos (API primeiro, dados locais como reserva).
    */
-  getAll: async (): Promise<BootcampEvent[]> => {
+  getAll: async (): Promise<BootcampEventCard[]> => {
     try {
       const dados = await buscarRecurso<BootcampEvent[]>("bootcamps/eventos.json");
       // Resposta fora do formato esperado (ex.: objeto em vez de lista) cai nos dados locais.
@@ -36,7 +37,9 @@ export const eventApi = {
       return resolverMidia(dado);
     } catch (erro) {
       if (API_URL) console.warn("[learntech-content] usando evento local:", (erro as Error).message);
-      return events.find((item) => item.slug === slug);
+      /* A cópia local traz só o card; o content do evento vem do seu próprio pedaço (ADR 15). */
+      const card = events.find((item) => item.slug === slug);
+      return card ? eventoLocalCompleto(card) : undefined;
     }
   },
 

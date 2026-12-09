@@ -7,7 +7,7 @@
  * Funções puras (testadas em prerender.test.ts); quem grava os arquivos é scripts/prerender.mjs.
  * Este módulo só usa `import type`, para o Node rodar o .ts direto (remoção de tipos).
  */
-import type { BootcampEvent, EventEdition } from "../../entities/event/model/types";
+import type { BootcampEvent, BootcampEventCard, EventEdition } from "../../entities/event/model/types";
 
 export const SITE_URL = "https://bootcamps-dun.vercel.app";
 
@@ -111,7 +111,7 @@ export function primeiroCard<T extends Pick<BootcampEvent, "status">>(eventos: T
   return eventos.find((e) => e.status === "concluido") ?? eventos.find((e) => e.status === "desejado");
 }
 
-export function capaDoPrimeiroCard(eventos: BootcampEvent[]): string | undefined {
+export function capaDoPrimeiroCard(eventos: BootcampEventCard[]): string | undefined {
   return primeiroCard(eventos)?.coverImage || undefined;
 }
 
@@ -149,7 +149,7 @@ export function contarCascasDaHome(html: string): number {
      document: false"). A URL é absoluta, a mesma do <img>, então não baixa duas vezes.
    - A casca: sem ela, a capa só aparece depois do JS montar a grade (o "element render delay", cerca de 370 ms).
    Idempotente: rodar 2 vezes dá o mesmo html. */
-export function montarPaginaInicial(html: string, eventos: BootcampEvent[], casca = ""): string {
+export function montarPaginaInicial(html: string, eventos: BootcampEventCard[], casca = ""): string {
   let base = semExtrasDaHome(html);
   if (!base.includes("</head>")) throw new Error("prerender: </head> não encontrado no index.html");
   /* Mesma quebra de linha do arquivo (CRLF no Windows), para semExtrasDaHome devolver o html original. */

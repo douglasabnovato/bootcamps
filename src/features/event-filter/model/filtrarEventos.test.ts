@@ -1,7 +1,7 @@
 /* filtrarEventos.test.ts — filtro da Home: combinação de status, categoria e busca, lista vazia e leitura da URL. */
 import { describe, it, expect } from "vitest";
 import { events } from "../../../entities/event/api/events.data";
-import type { BootcampEvent } from "../../../entities/event/model/types";
+import type { BootcampEventCard } from "../../../entities/event/model/types";
 import {
   BUSCA_MAXIMA,
   FILTRO_VAZIO,
@@ -16,7 +16,7 @@ import {
 } from "./filtrarEventos";
 
 const base = events[0];
-const evento = (id: string, status: BootcampEvent["status"], category: BootcampEvent["category"]): BootcampEvent => ({
+const evento = (id: string, status: BootcampEventCard["status"], category: BootcampEventCard["category"]): BootcampEventCard => ({
   ...base,
   id,
   slug: id,
@@ -61,7 +61,12 @@ describe("filtrarEventos", () => {
 });
 
 describe("busca por título e instituição", () => {
-  const comTexto = (id: string, title: string, institution: string, status: BootcampEvent["status"] = "concluido"): BootcampEvent => ({
+  const comTexto = (
+    id: string,
+    title: string,
+    institution: string,
+    status: BootcampEventCard["status"] = "concluido",
+  ): BootcampEventCard => ({
     ...evento(id, status, "outros"),
     title,
     institution,
@@ -71,7 +76,7 @@ describe("busca por título e instituição", () => {
     comTexto("t2", "Hackathon Inovação Social", "Prefeitura de Juiz de Fora", "desejado"),
     comTexto("t3", "Imersão Java", "Alura"),
   ];
-  const ids = (lista: BootcampEvent[]) => lista.map((e) => e.id);
+  const ids = (lista: BootcampEventCard[]) => lista.map((e) => e.id);
 
   it("normaliza acento e caixa", () => {
     expect(normalizarTexto("FORMAÇÃO Inovação")).toBe("formacao inovacao");

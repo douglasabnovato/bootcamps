@@ -1,6 +1,6 @@
 /* ecossistema.test.ts — resolvedor de "Veja também": usa o que a API manda e monta a URL quando a cópia não traz. */
 import { describe, it, expect } from "vitest";
-import { events } from "../../entities/event/api/events.data";
+import { eventosCompletos } from "../../entities/event/api/eventosCompletos";
 import { ECOSSISTEMA, resolverRelacionado, resolverRelacionados } from "./ecossistema";
 
 describe("resolverRelacionado", () => {
@@ -54,7 +54,7 @@ describe("resolverRelacionado", () => {
 
 describe("resolverRelacionados na cópia local", () => {
   it("todo evento da cópia com relacionados ganha ao menos um link", () => {
-    for (const e of events) {
+    for (const e of eventosCompletos) {
       if (!e.content.relacionados?.length) continue;
       const lista = resolverRelacionados(e.content.relacionados);
       expect(lista.length, e.slug).toBeGreaterThan(0);
