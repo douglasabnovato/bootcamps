@@ -13,6 +13,7 @@ import { build } from "vite";
 import { events as cards } from "../src/entities/event/api/events.data.ts";
 import {
   contarCascasDaHome,
+  contarPreloadsDoConteudo,
   contarPreloadsDaHome,
   montarPagina404,
   montarPaginaDoEvento,
@@ -86,6 +87,17 @@ const conferir = (arquivo, preloads, cascas) => {
 conferir(path.join(DIST, "index.html"), 1, casca ? 1 : 0);
 conferir(path.join(DIST, "404.html"), 0, 0);
 for (const evento of events) conferir(path.join(DIST, "event", evento.slug, "index.html"), 0, 0);
+
+/* Conferência do content (sev 1 da R19 do Esp QA do item 41): cada página de evento tem exatamente 1 modulepreload do
+   pedaço do próprio evento; senão a cascata do detalhe volta sem nenhum teste vermelho. */
+for (const evento of events) {
+  const arquivo = path.join(DIST, "event", evento.slug, "index.html");
+  const proprios = contarPreloadsDoConteudo(fs.readFileSync(arquivo, "utf8"), evento.slug);
+  if (proprios !== 1)
+    throw new Error(
+      `prerender: ${proprios} modulepreload(s) do content de ${evento.slug} em ${path.relative(DIST, arquivo)}; o esperado é 1`,
+    );
+}
 
 console.log(
   `prerender: ${events.length} páginas em dist/event/<slug>/index.html e dist/404.html; home com ${casca ? `casca de ${(casca.length / 1024).toFixed(1)} kB` : "sem casca (API configurada)"}`,

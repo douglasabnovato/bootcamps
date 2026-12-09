@@ -142,6 +142,13 @@ export function contarPreloadsDaHome(html: string): number {
   return (html.match(RE_PRELOAD) ?? []).length;
 }
 
+/** Quantos modulepreload do pedaço do content do evento (<slug>-<hash>.js) há no html. O prerender exige 1 em cada página
+    de evento (sev 1 da R19 do Esp QA do item 41). */
+export function contarPreloadsDoConteudo(html: string, slug: string): number {
+  const re = new RegExp(`<link rel="modulepreload" href="/assets/${slug.replace(/[^a-z0-9-]/g, "")}-[A-Za-z0-9_-]{8}\\.js" />`, "g");
+  return (html.match(re) ?? []).length;
+}
+
 /** Quantas cascas da home há no html (o prerender confere: 1 na home, se houver casca, e 0 nas outras páginas). */
 export function contarCascasDaHome(html: string): number {
   return (html.match(RE_CASCA) ?? []).length;

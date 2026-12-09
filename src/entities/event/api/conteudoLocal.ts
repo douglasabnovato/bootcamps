@@ -24,9 +24,9 @@ export async function eventoLocalCompleto(card: BootcampEventCard): Promise<Boot
 /** Começa a baixar o content antes do clique (no card: mouse em cima, foco ou toque), para o detalhe não esperar o
     pedaço em série depois do Detail (R19 da Esp UX/UI do item 41). Com a API configurada, o detalhe busca o JSON dela,
     e não há o que adiantar. */
-export function preCarregarConteudoLocal(slug: string): void {
-  if (API_URL) return;
-  carregarConteudoLocal(slug).catch(() => {});
+export function preCarregarConteudoLocal(slug: string, api: string = API_URL, carregar = carregarConteudoLocal): void {
+  if (api) return;
+  carregar(slug).catch(() => {});
 }
 
 /* Fim de conteudoLocal.ts */
