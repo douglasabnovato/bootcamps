@@ -35,6 +35,8 @@ describe("DetailSkeleton, no primeiro quadro", () => {
     const abre = statusTags[0]?.match(/^<[^>]+>/)?.[0] ?? "";
     expect(abre).toMatch(/class="[^"]*\bsr-only\b/);
     expect(abre).not.toMatch(/\shidden\b|class="[^"]*\bhidden\b|display:\s*none|aria-hidden="true"/);
+    /* O role="status" já é aria-live="polite"; um aria-live="off" calaria o aviso (V7 da R19 da Esp QA do #103). */
+    expect(abre).not.toMatch(/aria-live="off"/);
   });
 
   it("nenhum ancestral do status está escondido ou ocupado", () => {
@@ -51,6 +53,13 @@ describe("DetailSkeleton, no primeiro quadro", () => {
 });
 
 describe("agendarAviso", () => {
+  it("o atraso fica entre 200 e 500 ms: o esqueleto dura 0,1 a 0,5 s desde o item 41", () => {
+    /* Abaixo de ~200 ms, o aviso vira ruído numa carga rápida; acima de 500 ms, ele quase nunca chega
+       (V5 da R19 da Esp QA do #103: com 3000 ms, o teste que só lia a constante passava). */
+    expect(ATRASO_DO_AVISO_MS).toBeGreaterThanOrEqual(200);
+    expect(ATRASO_DO_AVISO_MS).toBeLessThanOrEqual(500);
+  });
+
   it("põe o texto depois do atraso, e não antes", () => {
     vi.useFakeTimers();
     const definir = vi.fn();
