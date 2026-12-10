@@ -1,6 +1,7 @@
 /* eventApi.test.ts — a busca de eventos usa a API quando ela responde e cai na cópia local quando falha. */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { events } from "./events.data";
+import { eventosCompletos } from "./eventosCompletos";
 
 const API = "https://api.exemplo.test";
 
@@ -54,5 +55,15 @@ describe("eventApi", () => {
     );
     const api = await carregar();
     expect((await api.getBySlug(events[0].slug))?.title).toBe(events[0].title);
+  });
+
+  it("getBySlug sem API devolve o evento inteiro: o card da cópia com o content do conteudo/<slug>.ts (ADR 15)", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({ ok: false, status: 503 })),
+    );
+    const api = await carregar();
+    for (const e of eventosCompletos) expect(await api.getBySlug(e.slug), e.slug).toStrictEqual(e);
+    expect(await api.getBySlug("nao-existe")).toBeUndefined();
   });
 });

@@ -79,7 +79,8 @@ src/
 │   │   └── useEventBySlug.ts   um evento, com loading e error
 │   ├── api/
 │   │   ├── eventApi.ts         camada de acesso: API learntech-content, com dados locais de reserva
-│   │   ├── events.data.ts      cópia de reserva dos 27 eventos, GERADA pela API (não editar)
+│   │   ├── events.data.ts      cópia de reserva dos 27 eventos, só os cards, GERADA pela API (não editar)
+│   │   ├── conteudo/<slug>.ts  o content de cada evento, GERADO pela API e baixado no detalhe (não editar)
 │   │   └── *.test.ts           contrato da cópia e fallback da API
 │   └── ui/
 │       ├── EventCard.tsx       card da listagem

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import html from "../../../index.html?raw";
-import { events } from "../../entities/event/api/events.data";
+import { eventosCompletos as events } from "../../entities/event/api/eventosCompletos";
 import type { BootcampEvent } from "../../entities/event/model/types";
 import {
   capaDoPrimeiroCard,
@@ -56,6 +56,14 @@ describe("montarPaginaDoEvento", () => {
     const json = pagina.match(/<script type="application\/ld\+json">(.+?)<\/script>/)?.[1];
     expect(() => JSON.parse(json ?? "")).not.toThrow();
     expect(pagina.match(/<script type="application\/ld\+json">/g)).toHaveLength(1);
+  });
+
+  it("põe no head o modulepreload dos pedaços só desta página, como o content do evento (R19 da Esp UX/UI do item 41)", () => {
+    const evento = porSlug("42-sp");
+    const pagina = montarPaginaDoEvento(html, evento, ["/assets/42-sp-AbCd1234.js"]);
+    const head = pagina.slice(0, pagina.indexOf("</head>"));
+    expect(head).toContain('<link rel="modulepreload" href="/assets/42-sp-AbCd1234.js" />');
+    expect(montarPaginaDoEvento(html, evento)).not.toContain("42-sp-");
   });
 
   it("escapa aspas e < nos textos", () => {

@@ -2,21 +2,26 @@
 
 import { m } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ROTULO_CATEGORIA, type BootcampEvent } from "../model/types";
+import { ROTULO_CATEGORIA, type BootcampEventCard } from "../model/types";
 import { Badge } from "./badge/Badge";
+import { preCarregarConteudoLocal } from "../api/conteudoLocal";
 
 interface EventCardProps {
-  event: BootcampEvent;
+  event: BootcampEventCard;
   /** Card visível sem rolar (o primeiro da grade): a capa é o LCP, então carrega já e com prioridade alta. */
   prioritario?: boolean;
 }
 
 export const EventCard = ({ event, prioritario = false }: EventCardProps) => {
   const concluido = event.status === "concluido";
+  const preCarregar = () => preCarregarConteudoLocal(event.slug);
 
   return (
     <Link
       to={`/event/${event.slug}`}
+      onPointerEnter={preCarregar}
+      onFocus={preCarregar}
+      onTouchStart={preCarregar}
       className="group relative block h-full rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-4 focus-visible:ring-offset-zinc-950"
     >
       <m.div

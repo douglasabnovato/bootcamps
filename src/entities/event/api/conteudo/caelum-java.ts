@@ -1,0 +1,89 @@
+/* GERADO por learntech-content/scripts/exportar-copias.mjs a partir de content/bootcamps/eventos/*.json (o content de caelum-java).
+   Não edite à mão: mude o conteúdo na API e rode o script de novo. */
+
+import type { BootcampEvent } from "../../model/types";
+
+const conteudo: BootcampEvent["content"] = {
+  "longDescription": "A Caelum foi uma escola presencial de tecnologia criada em 2004 em São Paulo pelos irmãos Paulo e Guilherme Silveira, conhecida pelos cursos de Java. Em 2013 os fundadores criaram a Alura, a escola online do grupo, que hoje concentra o conteúdo de Java em carreiras e formações online. A formação percorre a sintaxe da linguagem, a orientação a objetos e o tratamento de exceções, e prepara o terreno para frameworks como Spring e para a persistência com JPA/Hibernate.",
+  "paragraphs": [
+    "A Caelum foi fundada em 2004 pelos irmãos Paulo e Guilherme Silveira, que antes haviam criado o GUJ, comunidade de usuários Java em português. Começou como escola presencial em São Paulo, voltada a ensinar tecnologias novas para quem já programava, e se expandiu para o Rio de Janeiro (2007) e Brasília (2011), ampliando o catálogo para C#, Python e outras linguagens. Em 2011 o grupo lançou uma plataforma online, que em 2013 ganhou marca própria: a Alura.",
+    "Por isso a relação entre as duas é de origem, e não de compra: a Alura nasceu dentro do Grupo Caelum como sua frente online. Hoje a Alura é a marca principal, faz parte de um ecossistema que inclui a FIAP e a PM3, e apresenta a qualidade da Caelum como algo disponível online na própria Alura. Quem procura hoje um curso de Java no estilo Caelum vai encontrá-lo nas formações e carreiras da Alura.",
+    "Na Alura, o conteúdo de Java está organizado em trilhas como a carreira de Desenvolvimento Back-End Java e a formação Trilha completa de carreira Dev Back-End Java. Esta última reunia 33 cursos e cerca de 319 horas na consulta de 30/10/2026, indo dos primeiros passos em lógica, Git e Java até APIs com Spring Boot, microsserviços e mensageria. Há também cursos específicos de introdução à orientação a objetos, herança, polimorfismo e interfaces, exceções e persistência com Spring Data JPA.",
+    "Uma formação desse tipo atende quem quer trabalhar com back-end em Java, linguagem muito usada em bancos, seguradoras e grandes sistemas corporativos no Brasil. Dominar orientação a objetos, exceções e o modelo de persistência com JPA/Hibernate antes de partir para o Spring torna o uso do framework muito mais compreensível, porque o aluno entende o que acontece por trás das anotações."
+  ],
+  "videoUrl": "",
+  "gallery": [],
+  "curriculum": [
+    "Java SE",
+    "Programação Orientada a Objetos",
+    "Tratamento de Exceções",
+    "Spring Boot",
+    "Hibernate/JPA"
+  ],
+  "officialLink": "https://www.alura.com.br",
+  "links": [
+    {
+      "label": "Alura: carreira Desenvolvimento Back-End Java",
+      "url": "https://www.alura.com.br/carreiras/desenvolvimento-backend-java"
+    },
+    {
+      "label": "Alura: Trilha completa de carreira Dev Back-End Java",
+      "url": "https://www.alura.com.br/formacao-trilha-completa-dev-backend-java"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Alura: Da Caelum à Alura, conheça a nossa jornada e história",
+      "url": "https://www.alura.com.br/artigos/historia-da-caelum"
+    },
+    {
+      "label": "Alura: Aniversário de 11 anos da Alura",
+      "url": "https://www.alura.com.br/artigos/11-anos-alura"
+    },
+    {
+      "label": "Alura: A qualidade reconhecida da Caelum você só tem online na Alura",
+      "url": "https://web.archive.org/web/20250514023719/https://www.alura.com.br/caelum"
+    },
+    {
+      "label": "Alura: Trilha completa de carreira Dev Back-End Java",
+      "url": "https://www.alura.com.br/formacao-trilha-completa-dev-backend-java"
+    },
+    {
+      "label": "Alura: carreira Desenvolvimento Back-End Java",
+      "url": "https://www.alura.com.br/carreiras/desenvolvimento-backend-java"
+    },
+    {
+      "label": "Money Times: Caelum, como o ensino online em TI se desenvolve a passos largos (05/06/2017)",
+      "url": "https://www.moneytimes.com.br/caelum-como-o-ensino-online-em-ti-se-desenvolve-a-passos-largos/"
+    },
+    {
+      "label": "Bloomberg Línea: Professor cria gigante em edtech no país com aquisição de faculdade (18/08/2022)",
+      "url": "https://www.bloomberglinea.com.br/2022/08/18/aquisicao-de-cientista-da-computacao-cria-um-gigante-no-ensino-da-tecnologia/"
+    }
+  ],
+  "relacionados": [
+    {
+      "tipo": "programas",
+      "id": "301",
+      "projeto": "learn-tech",
+      "titulo": "Fundamentos de Back-end: HTTP, APIs REST, Regras de Negócio e Integrações",
+      "url": "https://learn-tech-pied.vercel.app/program/backend/301"
+    },
+    {
+      "tipo": "programas",
+      "id": "401",
+      "projeto": "learn-tech",
+      "titulo": "Banco de Dados na Prática: Modelagem, SQL e Quando Usar NoSQL",
+      "url": "https://learn-tech-pied.vercel.app/program/data-base/401"
+    },
+    {
+      "tipo": "blog",
+      "id": "escolher-formacao-dev",
+      "projeto": "learn-tech",
+      "titulo": "Como escolher uma formação para começar em desenvolvimento",
+      "url": "https://learn-tech-pied.vercel.app/blog/escolher-formacao-dev"
+    }
+  ]
+};
+
+export default conteudo;

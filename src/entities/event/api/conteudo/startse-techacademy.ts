@@ -1,0 +1,61 @@
+/* GERADO por learntech-content/scripts/exportar-copias.mjs a partir de content/bootcamps/eventos/*.json (o content de startse-techacademy).
+   Não edite à mão: mude o conteúdo na API e rode o script de novo. */
+
+import type { BootcampEvent } from "../../model/types";
+
+const conteudo: BootcampEvent["content"] = {
+  "longDescription": "A TechAcademy é um programa gratuito e online de formação de programadores lançado pela StartSe em 2022. Tinha 12 semanas e cerca de 100 horas de HTML, CSS, JavaScript e SQL, com aulas gravadas, mentorias ao vivo e certificado. Fazia parte da meta da StartSe de formar gratuitamente 500 mil desenvolvedores até 2025.",
+  "paragraphs": [
+    "A StartSe é uma empresa brasileira de educação voltada a inovação, tecnologia e negócios, conhecida por cursos, imersões e eventos sobre a chamada Nova Economia. Em março de 2022 lançou a TechAcademy, um programa gratuito de formação de programadores. A meta anunciada era formar 500 mil desenvolvedores e programadores até 2025.",
+    "O programa era 100% online e durava 12 semanas, com cerca de 100 horas de carga horária. As aulas eram gravadas e havia sessões de mentoria ao vivo. Quem concluía recebia certificado. Para a primeira turma, as inscrições ficaram abertas de 28 de março a 10 de abril de 2022, sem limite fixo de vagas.",
+    "O conteúdo era de fundamentos do desenvolvimento web e de dados: HTML e CSS para estruturar e estilizar páginas, JavaScript para a lógica e a interatividade e SQL para consultar bancos de dados. Os formados entravam em um banco de talentos que empresas clientes da StartSe podiam consultar para contratar.",
+    "O público-alvo eram jovens adultos de 18 a 35 anos, sem necessidade de conhecimento prévio em tecnologia. O ingresso passava por um processo seletivo com teste de nivelamento. Disponibilidade e formato de novas turmas devem ser verificados no site da StartSe (consulta em 30/10/2026).",
+    "Programas gratuitos e curtos como esse servem de primeiro contato estruturado com a programação. Eles dão base em tecnologias muito usadas no mercado e conectam o aluno a empresas que contratam, o que ajuda quem está mudando de carreira a decidir se quer seguir em formações mais longas."
+  ],
+  "videoUrl": "",
+  "gallery": [],
+  "curriculum": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "SQL",
+    "Mentorias ao vivo",
+    "Banco de talentos para empresas parceiras"
+  ],
+  "officialLink": "https://www.startse.com/techacademy",
+  "sources": [
+    {
+      "label": "StartSe: StartSe lança TechAcademy para formar gratuitamente 500 mil programadores (2022)",
+      "url": "https://www.startse.com/artigos/startse-lanca-techacademy-para-formar-gratuitamente-500-mil-programadores/"
+    },
+    {
+      "label": "Tribuna do Sertão: Startup abre inscrições para curso gratuito sobre programação (2022)",
+      "url": "https://www.tribunadosertao.com.br/brasil/2022/04/06/430514-startup-abre-inscricoes-para-curso-gratuito-sobre-programacao"
+    }
+  ],
+  "relacionados": [
+    {
+      "tipo": "programas",
+      "id": "501",
+      "projeto": "learn-tech",
+      "titulo": "Produtos Digitais: do Problema ao Lançamento",
+      "url": "https://learn-tech-pied.vercel.app/program/produtos-digitais/501"
+    },
+    {
+      "tipo": "programas",
+      "id": "801",
+      "projeto": "learn-tech",
+      "titulo": "Programar com IA sem Perder o Aprendizado",
+      "url": "https://learn-tech-pied.vercel.app/program/ia/801"
+    },
+    {
+      "tipo": "blog",
+      "id": "deep-tech-do-laboratorio-ao-produto",
+      "projeto": "learn-tech",
+      "titulo": "Deep tech: do laboratório ao produto, e onde o dev entra nessa história",
+      "url": "https://learn-tech-pied.vercel.app/blog/deep-tech-do-laboratorio-ao-produto"
+    }
+  ]
+};
+
+export default conteudo;

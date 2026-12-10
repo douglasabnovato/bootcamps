@@ -6,5 +6,6 @@ media
 *.min.js
 package-lock.json
 
-# Cópia gerada pela API (npm run copias no learntech-content): não formatar à mão
+# Cópia gerada pela API (npm run copias no learntech-content), os cards e o content de cada evento (ADR 15): não formatar
 src/entities/event/api/events.data.ts
+src/entities/event/api/conteudo/

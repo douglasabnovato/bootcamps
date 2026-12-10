@@ -1,6 +1,6 @@
 // src/entities/event/model/useEvents.ts: este hook gerencia o estado de carregamento (isLoading), o que é essencial para uma boa UX
 import { useState, useEffect } from "react";
-import type { BootcampEvent } from "./types";
+import type { BootcampEventCard } from "./types";
 import { eventApi } from "../api/eventApi";
 import { events as eventosLocais } from "../api/events.data";
 import { API_URL } from "../../../shared/api/learntechContent";
@@ -14,7 +14,7 @@ import { API_URL } from "../../../shared/api/learntechContent";
  */
 export const useEvents = () => {
   const semApi = !API_URL;
-  const [events, setEvents] = useState<BootcampEvent[]>(semApi ? eventosLocais : []);
+  const [events, setEvents] = useState<BootcampEventCard[]>(semApi ? eventosLocais : []);
   const [isLoading, setIsLoading] = useState<boolean>(!semApi);
   const [error, setError] = useState<string | null>(null);
 
