@@ -20,16 +20,22 @@ if (comuns.length === 0) {
   process.exit(1);
 }
 
-// Cada rota do preload-por-rota vira um `if(<teste>){m([...])}` no script do head; a ordem é a de ROTAS.
-const NOMES = ["home (/)", "evento (/event/<slug>)"];
-const porRota = [...html.matchAll(/if\(.*?\)\{m\((\[[^\]]*\])\)\}/g)].map((m, i) => ({
-  nome: NOMES[i] ?? `rota ${i + 1}`,
-  extras: JSON.parse(m[1]),
-}));
-if (porRota.length === 0) {
-  console.error("✖ o script de preload por rota não foi achado no index.html: o orçamento contaria só a entrada");
-  process.exit(1);
-}
+/* Cada rota do preload-por-rota vira um `if(<teste>){m([...])}` no script do head. O nome sai do teste, e não da
+   ordem, e as duas rotas do critério 1 têm de estar lá: sem uma delas, o orçamento falha em vez de conferir só a outra
+   (R19 da QA do #107). */
+const ROTAS = [
+  { nome: "home (/)", casa: (teste) => teste.includes('p==="/"') },
+  { nome: "evento (/event/<slug>)", casa: (teste) => teste.includes("event") },
+];
+const achadas = [...html.matchAll(/if\((.*?)\)\{m\((\[[^\]]*\])\)\}/g)].map((m) => ({ teste: m[1], extras: JSON.parse(m[2]) }));
+const porRota = ROTAS.map(({ nome, casa }) => {
+  const daRota = achadas.filter((a) => casa(a.teste));
+  if (daRota.length !== 1) {
+    console.error(`✖ ${nome}: ${daRota.length} entradas no preload por rota do index.html (esperada 1); o orçamento não confere a rota`);
+    process.exit(1);
+  }
+  return { nome, extras: daRota[0].extras };
+});
 
 const gzipKb = (src) => gzipSync(readFileSync(join(dist, src.replace(/^\//, "")))).length / 1024;
 

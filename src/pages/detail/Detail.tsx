@@ -38,9 +38,11 @@ export const Detail = () => {
   useDocumentTitle(event ? event.title : loading ? "Carregando" : "Página não encontrada");
 
   if (loading) return <DetailSkeleton />;
+  /* O esqueleto segura a altura enquanto o 404 chega: com fallback vazio, o rodapé subia e descia (CLS 1,07, R19 da
+     QA e da UX do #107). */
   if (!event)
     return (
-      <Suspense fallback={null}>
+      <Suspense fallback={<DetailSkeleton />}>
         <NotFound />
       </Suspense>
     );
@@ -282,13 +284,13 @@ export const Detail = () => {
             <div className="max-w-md mx-auto space-y-4">
               {/* Sem link oficial (ex.: edição sem página própria), o botão não aparece em vez de recarregar a página. */}
               {event.content.officialLink && (
-                <Suspense fallback={null}>
+                <Suspense fallback={<div aria-hidden="true" className="h-[68px]" />}>
                   <CTAButton url={event.content.officialLink} isCompleted={concluido} />
                 </Suspense>
               )}
 
               {event.content.certificate && (
-                <Suspense fallback={null}>
+                <Suspense fallback={<div aria-hidden="true" className="h-[60px]" />}>
                   <PDFViewerButton pdfUrl={event.content.certificate} label="Ver certificado" titulo={`Certificado — ${event.title}`} />
                 </Suspense>
               )}
