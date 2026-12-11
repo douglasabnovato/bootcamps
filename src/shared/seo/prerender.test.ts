@@ -79,6 +79,13 @@ describe("montarPagina404", () => {
     const pagina = montarPagina404(html);
     expect(pagina).toContain('<meta name="robots" content="noindex" />');
     expect(pagina).not.toContain('rel="canonical"');
+    expect(pagina).not.toContain("modulepreload");
+  });
+
+  it("leva o modulepreload do NotFound quando recebe o pedaço (bootcamps#108)", () => {
+    const pagina = montarPagina404(html, ["/assets/NotFound-AbCd1234.js"]);
+    expect(pagina.match(/<link rel="modulepreload" href="\/assets\/NotFound-AbCd1234\.js" \/>/g)).toHaveLength(1);
+    expect(pagina.indexOf("NotFound-AbCd1234")).toBeLessThan(pagina.indexOf("</head>"));
   });
 });
 

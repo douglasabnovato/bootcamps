@@ -98,13 +98,20 @@ export function montarPaginaDoEvento(html: string, evento: BootcampEvent, preloa
   return saida.replace("</head>", `${extras}\n  </head>`);
 }
 
-/* 404.html: o próprio index.html (o React mostra o NotFound), com noindex e sem canonical. A Vercel serve com status 404. */
-export function montarPagina404(html: string): string {
+/* 404.html: o próprio index.html (o React mostra o NotFound), com noindex e sem canonical. A Vercel serve com status 404.
+   preloads: o pedaço do NotFound. O 404.html também responde a /event/<slug> sem página (o rewrite da Vercel não acha o
+   index.html), e sem o modulepreload o NotFound só é pedido depois que o Detail baixa e monta (bootcamps#108). Fica só
+   aqui, fora do index.html, então não entra no orçamento das rotas / e /event/. */
+export function montarPagina404(html: string, preloads: string[] = []): string {
   if (!html.includes("</head>")) throw new Error("prerender: </head> não encontrado no index.html");
+  const extras = [
+    '    <meta name="robots" content="noindex" />',
+    ...preloads.map((href) => `    <link rel="modulepreload" href="${escapar(href)}" />`),
+  ].join("\n");
   return html
     .replace(/\s*<link\s+rel="canonical"[^>]*>/, "")
     .replace(/<title>[^<]*<\/title>/, "<title>Página não encontrada | learnTECH</title>")
-    .replace("</head>", '    <meta name="robots" content="noindex" />\n  </head>');
+    .replace("</head>", `${extras}\n  </head>`);
 }
 
 /* O 1º card da Home, o que tem a capa prioritária (o elemento do LCP no celular, bootcamps#73). A Home mostra primeiro o

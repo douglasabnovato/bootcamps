@@ -55,7 +55,11 @@ for (const evento of events) {
   fs.mkdirSync(pasta, { recursive: true });
   fs.writeFileSync(path.join(pasta, "index.html"), montarPaginaDoEvento(html, evento, [pedacoDoConteudo(evento.slug)]));
 }
-fs.writeFileSync(path.join(DIST, "404.html"), montarPagina404(html));
+/* O pedaço do NotFound, para o modulepreload do 404.html (bootcamps#108). Tem de haver exatamente 1. */
+const pedacosDoNotFound = ASSETS.filter((n) => /^NotFound-[A-Za-z0-9_-]{8}\.js$/.test(n));
+if (pedacosDoNotFound.length !== 1)
+  throw new Error(`prerender: ${pedacosDoNotFound.length} pedaço(s) do NotFound em dist/assets; o esperado é 1`);
+fs.writeFileSync(path.join(DIST, "404.html"), montarPagina404(html, [`/assets/${pedacosDoNotFound[0]}`]));
 
 /* O HTML da grade da home (bootcamps#73). */
 await build({
