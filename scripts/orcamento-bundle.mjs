@@ -1,6 +1,6 @@
 // Orçamento do JS inicial (issue #73): soma, em gzip, tudo o que carrega até o primeiro render de cada rota e falha
 // acima do limite. Conta o <script type="module">, os <link rel="modulepreload"> e os pedaços que o script do head
-// pré-carrega por rota (o preload-por-rota do vite.config.ts): a leitura estrita do critério (Decisão D-LT-73, 11/12).
+// pré-carrega por rota (o preload-por-rota do vite.config.ts): a leitura estrita do critério (Decisões D-LT-73 e D-LT-73b, 11/12).
 // Uso: npm run build && npm run orcamento
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -43,10 +43,10 @@ for (const { nome, extras } of porRota) {
     console.log(`  ${kb.toFixed(1).padStart(6)} KB gzip  ${src}`);
   }
   const resumo = `JS até o primeiro render, ${nome}: ${total.toFixed(1)} KB gzip (limite ${LIMITE_KB} KB)`;
-  // O critério da #73 vale para a home; a página de evento entra no relatório, sem barrar a CI.
-  if (nome.startsWith("home") && total > LIMITE_KB) {
+  // O critério da #73 vale para as duas rotas do critério 1, a home e a página de evento (D-LT-73b, 11/12).
+  if (total > LIMITE_KB) {
     console.error(`✖ ${resumo}`);
     falhou = true;
-  } else console.log(`${total > LIMITE_KB ? "ℹ" : "✔"} ${resumo}`);
+  } else console.log(`✔ ${resumo}`);
 }
 if (falhou) process.exit(1);

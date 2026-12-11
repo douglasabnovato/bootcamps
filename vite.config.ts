@@ -36,6 +36,12 @@ const preloadPorRota = (): Plugin => ({
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react(), preloadPorRota()],
+  build: {
+    /* Sem o polyfill de modulepreload (cerca de 0,5 kB na entrada, bootcamps#73): ele só serve a navegadores sem
+       modulepreload (Safari antes do 17), que carregam a página do mesmo jeito, só sem o pré-carregamento. O script
+       do preload por rota acima já não tinha polyfill. */
+    modulePreload: { polyfill: false },
+  },
   resolve: {
     alias: {
       // Mapeamento absoluto para a pasta src

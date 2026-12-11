@@ -1,25 +1,25 @@
 /* Detail.tsx — página do evento: capa, mídia, edições, ementa e chamada final. */
 
 import { lazy, Suspense } from "react";
-import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { m } from "framer-motion";
 
 import { useEventBySlug } from "../../entities/event/model/useEventBySlug";
-import { eventApi } from "../../entities/event/api/eventApi";
 import { ROTULO_CATEGORIA } from "../../entities/event/model/types";
-import { resolverRelacionados } from "../../shared/config/ecossistema";
 import { Badge } from "../../entities/event/ui/badge/Badge";
 import { useDocumentTitle } from "./../../shared/ui/lib/hooks/useDocumentTitle";
 
 import { DetailSkeleton } from "./DetailSkeleton";
 
-import { VideoPlayer } from "../../shared/ui/videoPlayer/VideoPlayer";
-import { PDFViewerButton } from "../../shared/ui/pdf/PDFViewerButton";
-import { EventGallery } from "../../shared/ui/eventGallery/EventGallery";
-import { CTAButton } from "../../shared/ui/ctaButton/CTAButton";
-
 // Só aparece quando o evento não existe: fica fora do caminho da página (bootcamps#73).
 const NotFound = lazy(() => import("../notFound/NotFound").then((modulo) => ({ default: modulo.NotFound })));
+/* O vídeo e a galeria (no Media Center, abaixo da capa) e os botões da chamada final não aparecem no primeiro render:
+   chegam em pedaços à parte (bootcamps#73, D-LT-73b). O lugar do vídeo fica reservado, para a página não pular. */
+const VideoPlayer = lazy(() => import("../../shared/ui/videoPlayer/VideoPlayer").then((modulo) => ({ default: modulo.VideoPlayer })));
+const CTAButton = lazy(() => import("../../shared/ui/ctaButton/CTAButton").then((modulo) => ({ default: modulo.CTAButton })));
+const Relacionados = lazy(() => import("./Relacionados").then((modulo) => ({ default: modulo.Relacionados })));
+const EventGallery = lazy(() => import("../../shared/ui/eventGallery/EventGallery").then((modulo) => ({ default: modulo.EventGallery })));
+const PDFViewerButton = lazy(() => import("../../shared/ui/pdf/PDFViewerButton").then((modulo) => ({ default: modulo.PDFViewerButton })));
 
 export const Detail = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -40,9 +40,6 @@ export const Detail = () => {
 
   /* Entrada direta (link compartilhado, aba nova): key "default" e nada no histórico do app; vai para a Home.
      Vindo da Home, volta uma posição e recupera os filtros que estão na URL dela. */
-  const relacionados = resolverRelacionados(event.content.relacionados, (tipo, id) =>
-    tipo === "eventos" ? eventApi.tituloLocal(id) : undefined,
-  );
 
   const voltar = () => (location.key === "default" ? navigate("/") : navigate(-1));
 
@@ -123,12 +120,18 @@ export const Detail = () => {
               <div className="h-px flex-grow bg-zinc-800/60" />
             </div>
 
-            {event.content.videoUrl && <VideoPlayer url={event.content.videoUrl} title={`Vídeo: ${event.title}`} isCompleted={concluido} />}
+            {event.content.videoUrl && (
+              <Suspense fallback={<div className="w-full aspect-video rounded-2xl border-2 border-zinc-800 bg-zinc-900" />}>
+                <VideoPlayer url={event.content.videoUrl} title={`Vídeo: ${event.title}`} isCompleted={concluido} />
+              </Suspense>
+            )}
 
             {event.content.gallery && event.content.gallery.length > 0 && (
               <div>
                 <h3 className="text-xs font-bold text-zinc-400 uppercase tracking-[0.3em] mb-6">Highlights da jornada</h3>
-                <EventGallery media={event.content.gallery} />
+                <Suspense fallback={null}>
+                  <EventGallery media={event.content.gallery} />
+                </Suspense>
               </div>
             )}
           </section>
@@ -269,10 +272,16 @@ export const Detail = () => {
 
             <div className="max-w-md mx-auto space-y-4">
               {/* Sem link oficial (ex.: edição sem página própria), o botão não aparece em vez de recarregar a página. */}
-              {event.content.officialLink && <CTAButton url={event.content.officialLink} isCompleted={concluido} />}
+              {event.content.officialLink && (
+                <Suspense fallback={null}>
+                  <CTAButton url={event.content.officialLink} isCompleted={concluido} />
+                </Suspense>
+              )}
 
               {event.content.certificate && (
-                <PDFViewerButton pdfUrl={event.content.certificate} label="Ver certificado" titulo={`Certificado — ${event.title}`} />
+                <Suspense fallback={null}>
+                  <PDFViewerButton pdfUrl={event.content.certificate} label="Ver certificado" titulo={`Certificado — ${event.title}`} />
+                </Suspense>
               )}
 
               {event.content.links && event.content.links.length > 0 && (
@@ -295,38 +304,10 @@ export const Detail = () => {
           </div>
         </section>
 
-        {relacionados.length > 0 && (
-          <section aria-labelledby="relacionados-title" className="mt-16 space-y-4">
-            <h2 id="relacionados-title" className="text-lg font-semibold text-zinc-300">
-              Veja também no ecossistema
-            </h2>
-            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {relacionados.map((r) => {
-                const classe =
-                  "block p-4 rounded-xl border border-zinc-800 bg-zinc-900/40 hover:bg-zinc-900/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary";
-                const conteudo = (
-                  <>
-                    <span className="block text-xs font-bold uppercase tracking-wider text-zinc-400">{r.projeto}</span>
-                    <span className="text-zinc-200">{r.titulo}</span>
-                  </>
-                );
-                return (
-                  <li key={`${r.tipo}-${r.id}`}>
-                    {r.caminhoInterno ? (
-                      <Link to={r.caminhoInterno} className={classe}>
-                        {conteudo}
-                      </Link>
-                    ) : (
-                      <a href={r.url} target="_blank" rel="noopener noreferrer" className={classe}>
-                        {conteudo}
-                        <span className="sr-only"> (abre em nova aba)</span>
-                      </a>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
+        {(event.content.relacionados?.length ?? 0) > 0 && (
+          <Suspense fallback={null}>
+            <Relacionados itens={event.content.relacionados} />
+          </Suspense>
         )}
 
         {event.content.sources && event.content.sources.length > 0 && (
