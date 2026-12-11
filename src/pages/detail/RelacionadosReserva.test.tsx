@@ -47,7 +47,8 @@ function itensDaCopia(evento: BootcampEvent): Item[] | null {
       </Routes>
     </MemoryRouter>,
   );
-  const secao = /<section aria-hidden="true"[^>]*>([\s\S]*?)<\/section>/.exec(html)?.[1];
+  // O `invisible` faz parte da cópia: sem ele, ela apareceria na tela, duplicada (R19 do Esp QA do #110, item 2).
+  const secao = /<section aria-hidden="true" class="invisible[ "][^>]*>([\s\S]*?)<\/section>/.exec(html)?.[1];
   if (!secao) return null;
   return [...secao.matchAll(/<li>\s*<a([^>]*)><span[^>]*>([\s\S]*?)<\/span><span>([\s\S]*?)<\/span><\/a>\s*<\/li>/g)].map(
     ([, atributos, projeto, titulo]) => ({
