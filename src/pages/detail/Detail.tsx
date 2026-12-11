@@ -13,13 +13,22 @@ import { DetailSkeleton } from "./DetailSkeleton";
 
 // Só aparece quando o evento não existe: fica fora do caminho da página (bootcamps#73).
 const NotFound = lazy(() => import("../notFound/NotFound").then((modulo) => ({ default: modulo.NotFound })));
-/* O vídeo e a galeria (no Media Center, abaixo da capa) e os botões da chamada final não aparecem no primeiro render:
-   chegam em pedaços à parte (bootcamps#73, D-LT-73b). O lugar do vídeo fica reservado, para a página não pular. */
-const VideoPlayer = lazy(() => import("../../shared/ui/videoPlayer/VideoPlayer").then((modulo) => ({ default: modulo.VideoPlayer })));
-const CTAButton = lazy(() => import("../../shared/ui/ctaButton/CTAButton").then((modulo) => ({ default: modulo.CTAButton })));
-const Relacionados = lazy(() => import("./Relacionados").then((modulo) => ({ default: modulo.Relacionados })));
-const EventGallery = lazy(() => import("../../shared/ui/eventGallery/EventGallery").then((modulo) => ({ default: modulo.EventGallery })));
-const PDFViewerButton = lazy(() => import("../../shared/ui/pdf/PDFViewerButton").then((modulo) => ({ default: modulo.PDFViewerButton })));
+/* O vídeo e a galeria (no Media Center, abaixo da capa), os botões da chamada final e o "Veja também" não entram no
+   primeiro render: chegam em pedaços à parte (bootcamps#73, D-LT-73b). Os downloads começam junto com este módulo, e
+   não quando cada bloco renderiza: assim os pedaços chegam junto com o evento, e a página não cresce em etapas
+   enquanto alguém rola (R19 da Esp UX/UI do #107, nota 1). O lugar do vídeo fica reservado. */
+const pedacos = {
+  video: import("../../shared/ui/videoPlayer/VideoPlayer"),
+  galeria: import("../../shared/ui/eventGallery/EventGallery"),
+  cta: import("../../shared/ui/ctaButton/CTAButton"),
+  pdf: import("../../shared/ui/pdf/PDFViewerButton"),
+  relacionados: import("./Relacionados"),
+};
+const VideoPlayer = lazy(() => pedacos.video.then((modulo) => ({ default: modulo.VideoPlayer })));
+const EventGallery = lazy(() => pedacos.galeria.then((modulo) => ({ default: modulo.EventGallery })));
+const CTAButton = lazy(() => pedacos.cta.then((modulo) => ({ default: modulo.CTAButton })));
+const PDFViewerButton = lazy(() => pedacos.pdf.then((modulo) => ({ default: modulo.PDFViewerButton })));
+const Relacionados = lazy(() => pedacos.relacionados.then((modulo) => ({ default: modulo.Relacionados })));
 
 export const Detail = () => {
   const { slug } = useParams<{ slug: string }>();
