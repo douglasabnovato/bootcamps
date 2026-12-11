@@ -342,7 +342,27 @@ export const Detail = () => {
         </section>
 
         {(event.content.relacionados?.length ?? 0) > 0 && (
-          <Suspense fallback={null}>
+          <Suspense
+            fallback={
+              /* Uma cópia invisível e aproximada da lista guarda o lugar enquanto o pedaço chega: o título bruto (ou o id
+                 sem hífens) no lugar do resolvido, sem trazer o mapa do ecossistema de volta (bootcamps#108). */
+              <section aria-hidden="true" className="invisible mt-16 space-y-4">
+                <h2 className="text-lg font-semibold">Veja também no ecossistema</h2>
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {event.content.relacionados?.map((r) => (
+                    <li key={`${r.tipo}-${r.id}`}>
+                      {/* O link externo leva o ↗ de nova aba (a[target=_blank]::after), que mexe na quebra da última linha:
+                          um <a> sem href, que não recebe foco, copia isso. */}
+                      <a target={r.tipo === "eventos" ? undefined : "_blank"} className="block p-4 rounded-xl border">
+                        <span className="block text-xs font-bold uppercase tracking-wider">{r.projeto ?? r.tipo}</span>
+                        <span>{r.titulo ?? r.id.replace(/-/g, " ")}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            }
+          >
             <Relacionados itens={event.content.relacionados} />
           </Suspense>
         )}

@@ -73,7 +73,7 @@ No roteiro da Esp UX/UI, a pessoa **salta até o 3º título** assim que o texto
 | Botões (`minas-summit`), altura da chamada final | 375 px | 470 → 470 | 454 → 470 com a altura fixa de 68 e 60 px |
 | Botões (`minas-summit`), altura da chamada final | 1440 px | 406 → 406 | 414 → 406 com a altura fixa |
 
-- **Resíduo:** o "Veja também" não tem lugar reservado. Uma cópia exata precisaria do mapa do ecossistema, que é justamente o que saiu do caminho. Se o pedaço dele atrasar, as "Fontes" descem 402 px a 375 px e 292 px a 1440 px. Isso só aparece na tela para quem já chegou ao pé da página, a cerca de 4.000 px do topo, antes de o pedaço chegar.
+- **"Veja também" (bootcamps#108):** a primeira versão não reservava o lugar dele, e as "Fontes" desciam 402 px (375) e 292 px (1440). Agora uma cópia invisível e aproximada da lista guarda o lugar. Ela usa o título bruto de cada item e um `<a target="_blank">` sem `href` nos externos, que copia a quebra causada pelo ↗. Com o pedaço atrasado 3 s, as "Fontes" ficam no mesmo y nos 27 eventos, a 375 e a 1440 px (54 de 54). A cópia não traz o mapa do ecossistema, e o evento fica em 99,8 KB.
 - A rolagem por salto até o 3º título, logo que o texto aparece (o teste da UX), deu CLS 0 aqui nas duas versões: a ancoragem de rolagem do Chrome segura a tela nesse caso. Por isso a prova do lugar reservado é a tabela acima.
 - Com o fallback vazio do 404 (a versão anterior), o mesmo script dá 1,14 a 375 px e 0,54 a 1440 px. Ou seja, ele pega o problema.
 - A home, os dois eventos e o slug inexistente abrem sem erro de console. A galeria abre o `<dialog>`, e o certificado abre o visualizador.
