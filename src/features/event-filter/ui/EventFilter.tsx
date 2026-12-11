@@ -35,8 +35,13 @@ export const EventFilter = ({ eventos, filtro, aoMudar }: EventFilterProps) => {
   const porStatus = contarPorStatus(eventos, filtro.categoria, filtro.busca);
   const porCategoria = contarPorCategoria(eventos, filtro.status, filtro.busca);
 
+  /* Altura reservada dos chips (bootcamps#108, decisão da Esp UX/UI): nas faixas em que a Raleway quebra os chips em
+     mais linhas que o "Raleway Fallback", o grupo já nasce com a altura final, e a troca da fonte não empurra a grade
+     (a 375 px a home dava CLS 0,096). As faixas são da largura do bloco (@container), e não da janela: a barra de
+     rolagem do Windows não as desloca. Os números vêm da varredura de 1 em 1 px com a fonte bloqueada e com a Raleway,
+     nos rótulos e contagens de hoje. O e2e de geometria dos chips (learntech-content) falha se uma faixa nova aparecer. */
   return (
-    <div className="mb-12 space-y-4">
+    <div className="@container mb-12 space-y-4">
       <div role="search" className="relative max-w-md">
         <label htmlFor="busca-eventos" className="sr-only">
           Buscar por título ou instituição
@@ -54,7 +59,11 @@ export const EventFilter = ({ eventos, filtro, aoMudar }: EventFilterProps) => {
         />
       </div>
 
-      <div role="group" aria-label="Filtrar por status" className="flex flex-wrap gap-2">
+      <div
+        role="group"
+        aria-label="Filtrar por status"
+        className="flex flex-wrap content-start gap-2 @min-[325px]:@max-[328px]:min-h-[96px]"
+      >
         {OPCOES_STATUS.map((opcao) => (
           <button
             key={opcao.valor}
@@ -69,7 +78,11 @@ export const EventFilter = ({ eventos, filtro, aoMudar }: EventFilterProps) => {
         ))}
       </div>
 
-      <div role="group" aria-label="Filtrar por categoria" className="flex flex-wrap gap-2">
+      <div
+        role="group"
+        aria-label="Filtrar por categoria"
+        className="flex flex-wrap content-start gap-2 @min-[340px]:@max-[345px]:min-h-[148px] @min-[629px]:@max-[638px]:min-h-[96px]"
+      >
         <button
           type="button"
           aria-pressed={filtro.categoria === "todas"}
