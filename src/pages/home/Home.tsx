@@ -58,9 +58,14 @@ export const Home = () => {
 
   return (
     <section>
-      <header className="mb-12">
-        <h1 className="text-4xl font-extrabold tracking-tight text-white">Eventos learnTECH</h1>
-        <p className="text-zinc-400 mt-2 text-lg">
+      {/* Altura reservada do cabeçalho (bootcamps#115), como a dos chips no EventFilter (#112): nas faixas em que a
+          Raleway quebra o h1 ou o subtítulo em outro número de linhas que o "Raleway Fallback", o elemento já nasce
+          com a MAIOR das 2 alturas. Quando a Raleway quebra menos, a página não sobe; o custo é uma linha vazia nessas
+          faixas estreitas. As faixas são da largura do header (@container), com o início 1 px antes por causa das
+          larguras fracionárias (#114). Os números vêm da varredura de 1 em 1 px, com os textos e contagens de hoje. */}
+      <header className="@container mb-12">
+        <h1 className="text-4xl font-extrabold tracking-tight text-white @min-[315px]:@max-[317px]:min-h-[80px]">Eventos learnTECH</h1>
+        <p className="text-zinc-400 mt-2 text-lg @min-[312px]:@max-[319px]:min-h-[112px] @min-[444px]:@max-[449px]:min-h-[84px] @min-[888px]:@max-[891px]:min-h-[56px]">
           Bootcamps, formações e encontros que atravessaram minha jornada técnica —{" "}
           <span className="text-emerald-400 font-semibold">{concluidos.length} concluídos</span> e{" "}
           <span className="text-amber-400 font-semibold">{metas.length} no radar</span>.
