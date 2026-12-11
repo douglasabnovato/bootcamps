@@ -62,7 +62,7 @@ export const EventFilter = ({ eventos, filtro, aoMudar }: EventFilterProps) => {
       <div
         role="group"
         aria-label="Filtrar por status"
-        className="flex flex-wrap content-start gap-2 @min-[325px]:@max-[328px]:min-h-[96px]"
+        className="flex flex-wrap content-start gap-2 @min-[324px]:@max-[328px]:min-h-[96px]"
       >
         {OPCOES_STATUS.map((opcao) => (
           <button
@@ -81,7 +81,7 @@ export const EventFilter = ({ eventos, filtro, aoMudar }: EventFilterProps) => {
       <div
         role="group"
         aria-label="Filtrar por categoria"
-        className="flex flex-wrap content-start gap-2 @min-[340px]:@max-[345px]:min-h-[148px] @min-[629px]:@max-[638px]:min-h-[96px]"
+        className="flex flex-wrap content-start gap-2 @min-[339px]:@max-[345px]:min-h-[148px] @min-[628px]:@max-[638px]:min-h-[96px]"
       >
         <button
           type="button"
