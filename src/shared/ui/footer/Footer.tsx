@@ -1,7 +1,8 @@
 import { useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 import { m } from "framer-motion";
-import LogoLTECH from "./../../../assets/logo-icon.webp";
+// ?no-inline: o logo sai do JS da entrada (eram 3,9 kB em base64) e vira um arquivo em cache (bootcamps#73).
+import LogoLTECH from "./../../../assets/logo-icon.webp?no-inline";
 import { Github, Linkedin, Instagram } from "lucide-react";
 
 /* "html" enquanto o React hidrata a casca do prerender, "cliente" depois (e desde o início fora dela). Serve de key do

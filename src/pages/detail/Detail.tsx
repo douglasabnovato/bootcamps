@@ -1,5 +1,6 @@
 /* Detail.tsx — página do evento: capa, mídia, edições, ementa e chamada final. */
 
+import { lazy, Suspense } from "react";
 import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
 import { m } from "framer-motion";
 
@@ -11,12 +12,14 @@ import { Badge } from "../../entities/event/ui/badge/Badge";
 import { useDocumentTitle } from "./../../shared/ui/lib/hooks/useDocumentTitle";
 
 import { DetailSkeleton } from "./DetailSkeleton";
-import { NotFound } from "../notFound/NotFound";
 
 import { VideoPlayer } from "../../shared/ui/videoPlayer/VideoPlayer";
 import { PDFViewerButton } from "../../shared/ui/pdf/PDFViewerButton";
 import { EventGallery } from "../../shared/ui/eventGallery/EventGallery";
 import { CTAButton } from "../../shared/ui/ctaButton/CTAButton";
+
+// Só aparece quando o evento não existe: fica fora do caminho da página (bootcamps#73).
+const NotFound = lazy(() => import("../notFound/NotFound").then((modulo) => ({ default: modulo.NotFound })));
 
 export const Detail = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -26,7 +29,12 @@ export const Detail = () => {
   useDocumentTitle(event ? event.title : loading ? "Carregando" : "Página não encontrada");
 
   if (loading) return <DetailSkeleton />;
-  if (!event) return <NotFound />;
+  if (!event)
+    return (
+      <Suspense fallback={null}>
+        <NotFound />
+      </Suspense>
+    );
 
   const concluido = event.status === "concluido";
 
