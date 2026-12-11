@@ -28,8 +28,8 @@ O `LazyMotion` já estava em `app/App.tsx`, com o `domMax` num pedaço sob deman
 
 | Rota | Produção (`main` 3cfe178) | Esta branch |
 |---|---|---|
-| `/` | 112,5 KB ✖ | **99,0 KB** ✔ |
-| `/event/<slug>` | 116,6 KB ✖ | **99,6 KB** ✔ |
+| `/` | 112,5 KB ✖ | **98,9 KB** ✔ |
+| `/event/<slug>` | 116,6 KB ✖ | **99,7 KB** ✔ |
 
 Os números são do `npm run orcamento`, com o gzip padrão do Node. Com `gzip -9`, a home passa de 114,2 kB (111,6 KB) para 101,0 kB (98,6 KB).
 
@@ -40,7 +40,7 @@ Os números são do `npm run orcamento`, com o gzip padrão do Node. Com `gzip -
 | O `cn` sem `tailwind-merge`. Nenhum uso tinha classe em conflito, e o `Skeleton` só põe `rounded-md` quando não recebe canto de fora | `utils` de 12,9 para 4,9 KB | `shared/ui/lib/utils.ts`, `shared/ui/skeleton/Skeleton.tsx` |
 | O logo sai do JS da entrada com `?no-inline` e vira arquivo em cache | 3,9 KB que iam em base64 | `shared/ui/layout/MainLayout.tsx`, `shared/ui/footer/Footer.tsx`, `declarations.d.ts` |
 | O Speed Insights entra por `import()` depois do render (`injectSpeedInsights`, fora da árvore do React) | 1,3 KB | `app/main.tsx` |
-| No detalhe, o vídeo, a galeria, os botões da chamada final, o "Veja também" (agora `Relacionados.tsx`, com o mapa do ecossistema) e o 404 vêm em pedaços à parte. Nenhum deles aparece no primeiro render. Os downloads começam junto com o `Detail`, e não quando cada bloco renderiza. O lugar do vídeo e o dos botões ficam reservados, e o 404 espera com o esqueleto da página | `Detail` de 6,5 para 3,9 KB | `pages/detail/Detail.tsx`, `pages/detail/Relacionados.tsx` |
+| No detalhe, o vídeo, a galeria, os botões da chamada final, o "Veja também" (agora `Relacionados.tsx`, com o mapa do ecossistema) e o 404 vêm em pedaços à parte. Nenhum deles aparece no primeiro render. Os downloads começam junto com o `Detail`, e não quando cada bloco renderiza. Enquanto cada bloco chega, um substituto do mesmo tamanho guarda o lugar: a caixa do vídeo, a grade de quadrados da galeria e uma cópia invisível de cada botão. O 404 espera com o esqueleto da página | `Detail` de 6,5 para 3,9 KB | `pages/detail/Detail.tsx`, `pages/detail/Relacionados.tsx` |
 | Sem o polyfill de `modulepreload`, que só servia ao Safari antes do 17. Sem ele, a página carrega do mesmo jeito, só sem o pré-carregamento | 0,5 KB | `vite.config.ts` |
 | O `npm run orcamento` soma também os pedaços do preload por rota e barra as duas rotas. Cada rota é achada pelo seu teste, não pela ordem, e falta ou duplicata de rota faz o orçamento falhar | a CI passa a medir o que o critério pede | `scripts/orcamento-bundle.mjs` |
 
@@ -48,7 +48,7 @@ Os números são do `npm run orcamento`, com o gzip padrão do Node. Com `gzip -
 - **O Speed Insights por `lazy` com `Suspense`** quebrava a hidratação da home: erro #418 do React, porque o `Suspense` não existe no HTML do prerender. Por isso ele foi para fora da árvore.
 - **O `Footer` lazy** não reduz nada: o `m` do Framer Motion e os ícones só mudam de pedaço, porque a home também os usa.
 - **Os pedaços lazy baixados só no render** (primeira versão deste PR) chegavam em etapas no 3G. Quem rolava cedo via a página pular, e o fallback vazio do 404 fazia o rodapé subir e descer. As R19 da QA e da UX mediram CLS de 0,71 e de 1,07, e as correções estão na tabela acima.
-- **O peso que sobra** na entrada (90,6 KB) é do `react-dom`, do `motion-dom` e do `react-router`. A margem é pequena: 1,0 KB na home e 0,4 KB no evento. Um próximo corte maior teria de tirar o Framer Motion do card da home.
+- **O peso que sobra** na entrada (90,6 KB) é do `react-dom`, do `motion-dom` e do `react-router`. A margem é pequena: 1,1 KB na home e 0,3 KB no evento. Um próximo corte maior teria de tirar o Framer Motion do card da home.
 - **Fora do orçamento:** os recursos de animação (`features`, 26 KB) e o pedaço com o conteúdo do evento (cerca de 2,5 KB). Eles não entram porque o primeiro render do detalhe é o esqueleto: os dois chegam depois.
 
 ### Verificação
@@ -62,6 +62,17 @@ CLS com rolagem cedo (30 passos de 300 px depois do `h1`; no 404, sem rolagem), 
 | rápida | 375 px | 0 | 0 | 0 |
 | rápida | 1440 px | 0,002 | 0 | 0 |
 
+**Lugar reservado.** Para provar o tamanho do lugar reservado, o pedaço de cada bloco foi atrasado 3 s e a posição do que vem abaixo dele foi medida antes e depois de o bloco chegar:
+
+| Bloco (evento) | Largura | Com o lugar reservado | Sem ele (versão anterior) |
+|---|---|---|---|
+| Galeria (`codexperience`), "Edições" em y | 375 px | 3282 → 3282 | 1830 → 3282 |
+| Galeria (`codexperience`), "Edições" em y | 1440 px | 2899 → 2899 | 1843 → 2899 |
+| Botões (`minas-summit`), altura da chamada final | 375 px | 470 → 470 | 454 → 470 com a altura fixa de 68 e 60 px |
+| Botões (`minas-summit`), altura da chamada final | 1440 px | 406 → 406 | 414 → 406 com a altura fixa |
+
+- **Resíduo:** o "Veja também" não tem lugar reservado. Uma cópia exata precisaria do mapa do ecossistema, que é justamente o que saiu do caminho. Se o pedaço dele atrasar, as "Fontes" descem 402 px a 375 px e 292 px a 1440 px. Isso só aparece na tela para quem já chegou ao pé da página, a cerca de 4.000 px do topo, antes de o pedaço chegar.
+- A rolagem por salto até o 3º título, logo que o texto aparece (o teste da UX), deu CLS 0 aqui nas duas versões: a ancoragem de rolagem do Chrome segura a tela nesse caso. Por isso a prova do lugar reservado é a tabela acima.
 - Com o fallback vazio do 404 (a versão anterior), o mesmo script dá 1,14 a 375 px e 0,54 a 1440 px. Ou seja, ele pega o problema.
 - A home, os dois eventos e o slug inexistente abrem sem erro de console. A galeria abre o `<dialog>`, e o certificado abre o visualizador.
 - 127 testes passam. O ESLint e o Prettier estão limpos.

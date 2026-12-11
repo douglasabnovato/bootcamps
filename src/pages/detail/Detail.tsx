@@ -140,7 +140,17 @@ export const Detail = () => {
             {event.content.gallery && event.content.gallery.length > 0 && (
               <div>
                 <h3 className="text-xs font-bold text-zinc-400 uppercase tracking-[0.3em] mb-6">Highlights da jornada</h3>
-                <Suspense fallback={null}>
+                {/* Enquanto a galeria chega, a mesma grade de quadrados guarda o lugar: quem rola cedo não vê a página
+                    pular (R19 da UX do #107, nota 1). */}
+                <Suspense
+                  fallback={
+                    <ul aria-hidden="true" className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+                      {event.content.gallery.map((item) => (
+                        <li key={item.id} className="aspect-square rounded-xl bg-zinc-900 border border-zinc-800" />
+                      ))}
+                    </ul>
+                  }
+                >
                   <EventGallery media={event.content.gallery} />
                 </Suspense>
               </div>
@@ -284,13 +294,29 @@ export const Detail = () => {
             <div className="max-w-md mx-auto space-y-4">
               {/* Sem link oficial (ex.: edição sem página própria), o botão não aparece em vez de recarregar a página. */}
               {event.content.officialLink && (
-                <Suspense fallback={<div aria-hidden="true" className="h-[68px]" />}>
+                <Suspense
+                  fallback={
+                    /* Uma cópia invisível do botão guarda a altura exata, com a mesma quebra de linha em cada largura. */
+                    <div aria-hidden="true" className="invisible block text-center w-full py-5 font-black uppercase tracking-[0.2em]">
+                      {concluido ? "Acessar a programação" : "Conhecer a programação"}
+                    </div>
+                  }
+                >
                   <CTAButton url={event.content.officialLink} isCompleted={concluido} />
                 </Suspense>
               )}
 
               {event.content.certificate && (
-                <Suspense fallback={<div aria-hidden="true" className="h-[60px]" />}>
+                <Suspense
+                  fallback={
+                    <div
+                      aria-hidden="true"
+                      className="invisible flex items-center justify-center w-full py-4 font-black uppercase tracking-[0.2em]"
+                    >
+                      Ver certificado
+                    </div>
+                  }
+                >
                   <PDFViewerButton pdfUrl={event.content.certificate} label="Ver certificado" titulo={`Certificado — ${event.title}`} />
                 </Suspense>
               )}
