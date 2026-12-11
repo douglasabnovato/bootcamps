@@ -53,7 +53,9 @@ Os números são do `npm run orcamento`, com o gzip padrão do Node. Com `gzip -
 
 ### Verificação
 
-CLS com rolagem cedo (30 passos de 300 px depois do `h1`; no 404, sem rolagem), 2 rodadas. O 3G usa 400 ms de latência, 400 kbit/s e CPU 4x. O `/event/nao-existe` recebe o `404.html`, como na Vercel.
+**Dois roteiros de rolagem, e o número depende de qual se usa.** A tabela abaixo é da rolagem **gradual**: 30 passos de 300 px a cada 100 ms, começando no `h1` (no 404, sem rolagem), 2 rodadas.
+
+No roteiro da Esp UX/UI, a pessoa **salta até o 3º título** assim que o texto aparece (3G, 375 px). Na versão integrada (685d05f, sem lugar reservado para a galeria), esse roteiro dá CLS **0,71** no `codexperience`: a galeria entra acima de "Edições". No `minas-summit` dá **0,13**, e 0,12 disso vem da seção `mt-16` perto do fim, a do "Veja também". O 0 da tabela vale só para a rolagem gradual. O 3G usa 400 ms de latência, 400 kbit/s e CPU 4x. O `/event/nao-existe` recebe o `404.html`, como na Vercel.
 
 | Rede | Largura | `/event/nao-existe` | `codexperience` | `minas-summit` |
 |---|---|---|---|---|
