@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 
 import { Footer } from "../footer/Footer";
 import { BackToTopButton } from "./../backToTop/BackToTopButton";
-import LogoLTECH from "./../../../assets/logo-icon.webp";
+// ?no-inline: o logo sai do JS da entrada (eram 3,9 kB em base64) e vira um arquivo em cache (bootcamps#73).
+import LogoLTECH from "./../../../assets/logo-icon.webp?no-inline";
 
 interface MainLayoutProps {
   children?: ReactNode;
