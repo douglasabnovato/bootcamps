@@ -196,12 +196,6 @@ const conteudo: BootcampEvent["content"] = {
       "alt": "Abertura do Fator S Challenge no auditório"
     },
     {
-      "id": "fator-s-challenge-31",
-      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/fator-s-challenge/31.webp",
-      "type": "image",
-      "alt": "Equipe do autor reunida durante o desafio"
-    },
-    {
       "id": "fator-s-challenge-32",
       "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/fator-s-challenge/32.webp",
       "type": "image",
@@ -266,12 +260,6 @@ const conteudo: BootcampEvent["content"] = {
       "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/fator-s-challenge/42.webp",
       "type": "image",
       "alt": "Equipe no palco durante a apresentação"
-    },
-    {
-      "id": "fator-s-challenge-43",
-      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/fator-s-challenge/43.webp",
-      "type": "image",
-      "alt": "Equipe enfileirada diante do painel do Fator S"
     },
     {
       "id": "fator-s-challenge-44",
