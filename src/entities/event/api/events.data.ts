@@ -44,7 +44,7 @@ export const events: BootcampEventCard[] = [
     "institution": "DIO",
     "description": "Capacitação gratuita da DIO em parceria com o Santander, com foco em Python e ciência de dados.",
     "coverImage": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/instituicoes/dio.webp",
-    "altText": "Identidade visual do Santander Bootcamp na plataforma DIO",
+    "altText": "Capa azul com a palavra Formação e a marca LearnTECH",
     "category": "outros",
     "status": "concluido"
   },
@@ -77,7 +77,7 @@ export const events: BootcampEventCard[] = [
     "institution": "W3Schools",
     "description": "Plataforma de referência e tutoriais usada como consulta contínua para HTML, CSS, JavaScript e mais.",
     "coverImage": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/instituicoes/w3schools.webp",
-    "altText": "Identidade visual do W3Schools",
+    "altText": "Capa azul com a palavra Formação e a marca LearnTECH",
     "category": "fullstack",
     "status": "concluido"
   },
@@ -154,7 +154,7 @@ export const events: BootcampEventCard[] = [
     "institution": "ByteClass",
     "description": "Escola de tecnologia em Juiz de Fora (MG), com formação Full-Stack presencial/híbrida e mentoria direta de quem vive o mercado.",
     "coverImage": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/instituicoes/byteclass-dev.webp",
-    "altText": "Identidade visual da ByteClass — estética Cyber-Retro em pixel art e glassmorphism",
+    "altText": "Capa azul com a palavra Formação e a marca LearnTECH",
     "category": "fullstack",
     "status": "concluido"
   },

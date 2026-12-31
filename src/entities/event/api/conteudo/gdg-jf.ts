@@ -68,12 +68,6 @@ const conteudo: BootcampEvent["content"] = {
       "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/gdg-jf/9.webp",
       "type": "image",
       "alt": "Turma do segundo encontro UX na Prática do GDG Juiz de Fora (2019)"
-    },
-    {
-      "id": "gdg-jf-10",
-      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/gdg-jf/10.webp",
-      "type": "image",
-      "alt": "Palestra sobre Firebase no Google I/O Extended Juiz de Fora"
     }
   ],
   "curriculum": [

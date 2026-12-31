@@ -69,18 +69,6 @@ const conteudo: BootcampEvent["content"] = {
       "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/tdc-innovation-2023/9.webp",
       "type": "image",
       "alt": "Palestra de uma das trilhas do TDC Innovation 2023"
-    },
-    {
-      "id": "tdc-innovation-10",
-      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/tdc-innovation-2023/10.webp",
-      "type": "image",
-      "alt": "Acompanhando uma trilha do TDC pelo notebook"
-    },
-    {
-      "id": "tdc-innovation-11",
-      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/tdc-innovation-2023/11.webp",
-      "type": "image",
-      "alt": "Autor acompanhando a transmissão online do TDC Innovation 2023"
     }
   ],
   "curriculum": [

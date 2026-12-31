@@ -97,12 +97,6 @@ const conteudo: BootcampEvent["content"] = {
       "alt": "Kits de boas-vindas dos participantes sobre a mesa"
     },
     {
-      "id": "hackathon-inovacao-social-jf-14",
-      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/14.webp",
-      "type": "image",
-      "alt": "Tela com o placar final do hackathon"
-    },
-    {
       "id": "hackathon-inovacao-social-jf-15",
       "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/15.webp",
       "type": "image",
@@ -137,12 +131,6 @@ const conteudo: BootcampEvent["content"] = {
       "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/20.webp",
       "type": "image",
       "alt": "Equipe discutindo o protótipo em volta do notebook"
-    },
-    {
-      "id": "hackathon-inovacao-social-jf-21",
-      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/21.webp",
-      "type": "image",
-      "alt": "Código aberto no notebook durante a madrugada da maratona"
     },
     {
       "id": "hackathon-inovacao-social-jf-22",
@@ -227,12 +215,6 @@ const conteudo: BootcampEvent["content"] = {
       "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/35.webp",
       "type": "image",
       "alt": "Selfie do autor com um grupo de participantes"
-    },
-    {
-      "id": "hackathon-inovacao-social-jf-36",
-      "url": "https://learntech-content.douglasabnovato.workers.dev/media/bootcamps/eventos/hackathon-inovacao-social-jf/36.webp",
-      "type": "image",
-      "alt": "Notebook com código durante a maratona"
     },
     {
       "id": "hackathon-inovacao-social-jf-37",
