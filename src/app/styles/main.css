@@ -73,3 +73,25 @@ a[target="_blank"].seta-no-canto::after {
     font-family: "Raleway Variable", "Raleway", "Raleway Fallback", sans-serif;
   }
 }
+
+/* Letra grande em tela estreita (letra do navegador a 200% em 320 ou 360 px): a página passava da tela em até 145 px.
+   Os espaços do Tailwind são em rem e dobravam junto com a letra, e as palavras longas não quebravam. Aqui os espaços
+   param em 4 px por passo, que é a medida da letra normal, os títulos crescem só até caber, e a palavra que ainda não
+   cabe quebra. O texto corrido continua a 200%.
+   O em da media query é a letra do navegador: 320 px com a letra normal são 20em e ficam de fora. */
+@media (max-width: 19.99em) {
+  :root {
+    --spacing: 4px;
+    --text-xl: min(1.25rem, max(20px, 10vw));
+    --text-2xl: min(1.5rem, max(24px, 10.5vw));
+    --text-3xl: min(1.875rem, max(30px, 11vw));
+    --text-4xl: min(2.25rem, max(36px, 12vw));
+  }
+
+  body {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    /* Só palavra de 10 letras ou mais ganha hífen: sem isto, até "DevOps" e "região" quebravam. */
+    hyphenate-limit-chars: 10 4 4;
+  }
+}
